@@ -146,7 +146,7 @@
 <div><span>Role</span><b>Solo: research, IxD, brand</b></div>
 <div><span>Research</span><b>Survey, n=111</b></div>
 <div><span>Stage</span><b>Hi-fi done · testing next</b></div>
-<div><span>Tools</span><b>Figma · Figma Make · Canva</b></div>
+<div><span>Tools</span><b>Figma · Figma Make · Canva · Lovable · Claude</b></div>
 <div><span>Timeline</span><b>2026–27</b></div>
 </div>
 </section>
@@ -174,21 +174,22 @@
 <h2>Nobody wants to pick. <span style="color:#c8197d">Everybody has to eat.</span></h2>
 <div class="g4" style="margin-bottom:48px">
 <div class="stat"><b>42%</b><span>named decision fatigue a top pain point (#1)</span></div>
-<div class="stat"><b>53%</b><span>of couples living together said the same</span></div>
-<div class="stat"><b>57%</b><span>negotiate what to eat a few times a week or more</span></div>
+<div class="stat"><b>53%</b><span>of couples who live together named decision fatigue too</span></div>
+<div class="stat"><b>57%</b><span>have the "what's for dinner" debate several times a week</span></div>
 <div class="stat"><b>41%</b><span>use no app or tool at all to decide</span></div>
 </div>
 <div class="g2">
 <div>
 <p class="lead">The group ends up somewhere nobody actually wanted.</p>
-<p class="body">That's the Abilene Paradox (Jerry B. Harvey, 1974). Each person defers to what they think everyone else wants, so the group lands on a choice none of them would have picked.</p>
+<p class="body">That's the <a href="https://en.wikipedia.org/wiki/Abilene_paradox" target="_blank" rel="noopener">Abilene Paradox ↗</a> (Jerry B. Harvey, 1974). Each person defers to what they think everyone else wants, so the group lands on a choice none of them would have picked.</p>
 <p class="body" style="margin:0">At dinner it sounds like "I don't care, whatever you want." Nobody says what they want, so the same three places win by default.</p>
 </div>
 <div class="card" style="background:var(--cream)">
 <div style="background:var(--coral);border-bottom:3px solid var(--dark);padding:24px"><img src="img/logo-horizontal.svg" alt="Meatball logo" style="width:100%;max-width:320px;height:auto"></div>
 <div class="pad">
 <h3>Why "Meatball"?</h3>
-<p class="body" style="margin:0">"Meet" is hiding inside the name, and meeting is the whole point of the app. It's also friendly, a little silly, and easy to say out loud.</p>
+<p class="body">Two reasons. "Meet" is hiding in the name, and meeting up is the whole point.</p>
+<p class="body" style="margin:0">And it's what my brain turns into after the fifth round of "I don't care, you pick." Mush. A meatball.</p>
 </div>
 </div>
 </div>
@@ -226,7 +227,23 @@
 <li>People who do use tools lean on Instagram, Pinterest, and Yelp, and none of those help two people agree</li>
 </ul>
 </details>
-<p class="files" style="margin:24px 0 0"><a href="files/affinity-diagram.pdf" target="_blank" rel="noopener">Affinity diagram (PDF) ↗</a></p>
+<p style="margin:40px 0 16px;font-weight:900;font-size:18px">What the numbers say</p>
+<p class="body" style="max-width:760px">I ran the survey data through JASP to see which patterns hold up statistically.</p>
+<div class="g2" style="gap:16px;margin-bottom:8px">
+<div class="card pad"><h3>It's who you live with, not age</h3><p class="body" style="margin:0">Living with a partner tracks with negotiating dinner often (rho 0.45). Age seemed to matter until I controlled for partner status. Then it dropped to almost nothing (0.28 to 0.04).</p></div>
+<div class="card pad"><h3>The cook is the decider</h3><p class="body" style="margin:0">Whoever cooks almost always decides what's for dinner (rho 0.73). So Meatball has to make it easy for the cook to bring everyone else in.</p></div>
+<div class="card pad"><h3>Review app users are explorers</h3><p class="body" style="margin:0">They try more new restaurants, even after controlling for age, partner status, and how often they negotiate (adjusted rho 0.27). Future build: ratings on the swipe cards.</p></div>
+<div class="card pad"><h3>Where you live doesn't matter</h3><p class="body" style="margin:0">City, suburb, or rural, people are equally open to new places (p = .735). Meatball can work beyond cities.</p></div>
+</div>
+<details class="more">
+<summary>Who this points to</summary>
+<ul class="boxlist">
+<li>Core user: couples who live together. They negotiate dinner the most</li>
+<li>Not an early audience: households of 4 or more. Only 16% use review apps, vs. 48% of people who live alone</li>
+<li>Caveat: some groups are small (rural n=9), so treat these as directional</li>
+</ul>
+</details>
+<p class="files" style="margin:24px 0 0"><a href="files/affinity-diagram.pdf" target="_blank" rel="noopener">Affinity diagram (PDF) ↗</a><a href="files/statistical-findings.pdf" target="_blank" rel="noopener">Statistical findings (PDF) ↗</a></p>
 </div>
 </section>
 
@@ -393,6 +410,7 @@
 <p style="margin:0 0 14px;font-weight:900;font-size:18px">Done</p>
 <ul class="check done">
 <li><i>✓</i>Survey, n=111</li>
+<li><i>✓</i>Statistical analysis in JASP</li>
 <li><i>✓</i>Affinity diagram, empathy maps, journey maps</li>
 <li><i>✓</i>POV + How Might We statements</li>
 <li><i>✓</i>Six design principles</li>
