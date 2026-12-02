@@ -57,6 +57,7 @@
   img{display:block;max-width:100%}
   .shot{width:100%;height:auto;border:3px solid var(--dark);box-shadow:4px 4px 0 var(--dark);background:#fff}
   .thumb{height:460px;object-fit:cover;object-position:top}
+  .phone{height:auto;aspect-ratio:700/1510;object-fit:cover;object-position:top}
   .jump{background:#fff;border-bottom:3px solid var(--dark);padding:14px 32px;position:sticky;top:0;z-index:5}
   .jump .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:800;font-size:15px}
   .dark{background:var(--dark);color:#fff}
@@ -112,8 +113,8 @@
 <div class="row"><span>Type</span><strong>Graduate final project, original concept</strong></div>
 <div class="row"><span>My role</span><strong>Solo: research, IxD, brand</strong></div>
 <div class="row"><span>Research</span><strong>Survey, n=111</strong></div>
-<div class="row"><span>Stage</span><strong>Mid-fi done · testing next</strong></div>
-<div class="row"><span>Tools</span><strong>Figma · Lovable · Canva</strong></div>
+<div class="row"><span>Stage</span><strong>Hi-fi done · testing next</strong></div>
+<div class="row"><span>Tools</span><strong>Figma · Figma Make · Canva</strong></div>
 <div class="row"><span>Timeline</span><strong>2026–27</strong></div>
 </div>
 </div>
@@ -127,7 +128,7 @@
 <ul class="boxlist" style="max-width:none">
 <li style="background:transparent;color:#fff;border-color:var(--teal)">"What do you want for dinner?" is a daily negotiation for a lot of people, and decision fatigue was the #1 pain point in my survey</li>
 <li style="background:transparent;color:#fff;border-color:var(--pink)">Meatball swaps the back-and-forth for a quick swipe: everyone says yes or no, and the app finds the overlap</li>
-<li style="background:transparent;color:#fff;border-color:var(--yellow)">Done so far: research, synthesis, design principles, user flows, mid-fi screens, and a full brand system. Next: hi-fi prototype and usability testing</li>
+<li style="background:transparent;color:#fff;border-color:var(--yellow)">Done so far: research, synthesis, design principles, user flows, hi-fi screens, and a full brand system. Next: usability testing</li>
 </ul>
 </div>
 </section>
@@ -287,23 +288,35 @@
 </div>
 </div>
 
-<figure style="margin-bottom:40px">
-<img class="shot" src="img/swipe.jpg" alt="Three mid-fidelity swipe screens showing restaurant cards for Pizza Paradise, Bella Italia, and Seoul Kitchen, with a small It's a Match toast at the top" loading="lazy">
-<figcaption>Mid-fi swipe screens. Matches show up as a small toast so the swiping doesn't stop</figcaption>
-</figure>
-
-<div class="g4" style="margin-bottom:40px">
-<figure><img class="shot thumb" src="img/splash.jpg" alt="Splash screen with Create New Group and Join with Code" loading="lazy" style="object-position:left top"><figcaption>Splash</figcaption></figure>
-<figure><img class="shot thumb" src="img/group-created.jpg" alt="Group setup and Group Created screen with a 6-character share code" loading="lazy"><figcaption>Share a code to join</figcaption></figure>
-<figure><img class="shot thumb" src="img/filters.jpg" alt="Preferences screen with dining options, meal time, dietary options, distance, price, and cuisine" loading="lazy"><figcaption>Filters</figcaption></figure>
-<figure><img class="shot thumb" src="img/matches.jpg" alt="Matches screen listing mutual yes restaurants" loading="lazy"><figcaption>Matches</figcaption></figure>
+<p style="margin:0 0 16px;font-weight:900;font-size:22px">Hi-fi screens</p>
+<div class="g4" style="margin-bottom:24px">
+<figure><img class="shot phone" src="img/hifi/splash-screen.jpg" alt="Meatball splash screen with three options: Feelin Lucky, Swipe Together, Just Browse" loading="lazy"><figcaption>Splash: pick your speed</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/filter-sheet.jpg" alt="Set your filters sheet with dietary, location, and price options" loading="lazy"><figcaption>Filters, set once</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/swipe-deck-match-toast.jpg" alt="Swipe deck with a small It's a match toast at the top" loading="lazy"><figcaption>Match toast, swiping keeps going</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/match-result-screen.jpg" alt="Matches screen listing restaurants you both said yes to" loading="lazy"><figcaption>Matches: you both said yes</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/match-result-screen-confirmation.jpg" alt="Celebration card reading You're going to Brownies" loading="lazy"><figcaption>The big moment: you're going</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/lucky-deck.jpg" alt="Feelin Lucky single suggestion with roll again and let's go buttons" loading="lazy"><figcaption>Feelin' Lucky, roll 1 of 3</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/pass-play.jpg" alt="Pass the phone to the next user screen" loading="lazy"><figcaption>Pass + Play on one phone</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/match-screen-tie-breaker.jpg" alt="Tie breaker spinner wheel" loading="lazy"><figcaption>Can't decide? Spin for it</figcaption></figure>
 </div>
+<details class="more" style="margin:0 0 40px">
+<summary>Edge cases and error states</summary>
+<div class="g4">
+<figure><img class="shot phone" src="img/hifi/splash-join-modal-invalid-code.jpg" alt="Join with a code modal showing an invalid code error" loading="lazy"><figcaption>Invalid join code</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/swipe-deck-leave-dialog.jpg" alt="Leave this session dialog with pause or leave options" loading="lazy"><figcaption>Leaving mid-session</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/swipe-deck-end-of-deck.jpg" alt="That's everything screen at the end of the deck" loading="lazy"><figcaption>End of the deck</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/match-screen-tie-breaker-final.jpg" alt="Tie breaker result reading Chef Jefes" loading="lazy"><figcaption>Tie breaker result</figcaption></figure>
+</div>
+</details>
 
 <p style="margin:0 0 16px;font-weight:900;font-size:22px">Decisions I made on purpose</p>
 <div class="g2">
-<div class="card pad">
+<div class="card">
+<img src="img/midfi-swipe.jpg" alt="Mid-fi swipe screens with a progress bar reading 0 of 14 restaurants reviewed" loading="lazy" style="width:100%;height:200px;object-fit:cover;object-position:top left;border-bottom:3px solid var(--dark)">
+<div class="pad">
 <h3>I cut the progress counter</h3>
-<p class="body" style="margin:0">The mid-fi screens say "0 of 14 restaurants reviewed." It reads like a chore, the same feeling as "Question 1 of 15." With decision fatigue as the #1 pain point, it's gone in the next version.</p>
+<p class="body" style="margin:0">Mid-fi said "0 of 14 restaurants reviewed." It reads like a chore, like "Question 1 of 15." With decision fatigue as the #1 pain point, hi-fi drops it.</p>
+</div>
 </div>
 <div class="card pad">
 <h3>Feelin' lucky? stops at 3 rolls</h3>
@@ -324,7 +337,7 @@
 <div class="g2">
 <div>
 <p class="body">Warm, direct, and a little amused by how silly the dinner problem is. Meatball has its own look so it doesn't read as TomiUX. The purple is the one shared thread.</p>
-<p class="body" style="margin:0">The guidelines cover color ramps, contrast pairs, components, motion, voice, and prompt patterns for building in Lovable.</p>
+<p class="body" style="margin:0">The guidelines cover color ramps, contrast pairs, components, motion, voice, and prompt patterns for AI build tools.</p>
 </div>
 <div class="g3" style="gap:10px">
 <div><div class="swatch" style="background:#E47359"></div><p class="cap">Coral #E47359</p></div>
@@ -354,14 +367,14 @@
 <li><i>✓</i>POV + How Might We statements</li>
 <li><i>✓</i>Six design principles</li>
 <li><i>✓</i>User flow for all three speeds</li>
-<li><i>✓</i>Mid-fi screens</li>
+<li><i>✓</i>Mid-fi screens, then hi-fi</li>
 <li><i>✓</i>Brand guidelines v3.2</li>
 </ul>
 </div>
 <div>
 <p style="margin:0 0 14px;font-weight:900;font-size:18px">Next</p>
 <ul class="check next">
-<li><i>→</i>Hi-fi prototype in Lovable</li>
+<li><i>→</i>Clickable hi-fi prototype</li>
 <li><i>→</i>5-second test, 3–5 people, A/B on the tagline: "Swipe together. Eat together." vs. "Swipe. Meet. Eat."</li>
 <li><i>→</i>Usability test, 3–5 people</li>
 <li><i>→</i>Test whether cards should show every tag or only the unusual ones</li>
