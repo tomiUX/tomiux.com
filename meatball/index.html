@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="../assets/nav.js?v=20261119"></script>
+<script src="../assets/nav.js?v=20261202"></script>
 <style>
   :root{--lav:#f0e8ff;--lav-mid:#c8a8f0;--purple:#A122C0;--teal:#3FBB9E;--mint:#91EBD3;--pink:#ff6eb4;--yellow:#ffe566;--dark:#0a0520;--text:#1a0a3e;--text-mid:#4a1878;--coral:#E47359;--coral-deep:#C45A43;--coral-soft:#F5C4B8;--cream:#FFF8F2;--mb-purple:#5B4DA8}
   *,*::before,*::after{box-sizing:border-box}
@@ -82,6 +82,39 @@
   .glance-row span{display:block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid)}
   .glance-row b{font-weight:900;font-size:15px}
   @media (max-width:820px){.hero-grid{grid-template-columns:1fr}.phones{height:420px}.ph{width:180px}.hero{padding:48px 20px}}
+  .tldr-sec{background:var(--lav);padding:40px 32px}
+  .tldr{background:var(--yellow);border:4px solid var(--dark);box-shadow:8px 8px 0 var(--dark);border-radius:6px;padding:28px 32px}
+  .tldr-label{margin:0 0 14px;font-weight:900;font-size:28px;color:var(--dark)}
+  .tldr-list{margin:0;padding:0;list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:12px}
+  .tldr-list li{counter-increment:t;display:flex;gap:14px;align-items:flex-start;font-weight:800;font-size:17px;line-height:1.5;color:var(--dark)}
+  .tldr-list li::before{content:counter(t);flex-shrink:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:var(--coral);color:#fff;border:2px solid var(--dark);border-radius:50%;font-weight:900;font-size:15px}
+  .facts{display:flex;flex-direction:column;gap:12px;max-width:820px}
+  .fact{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline;background:#fff;border:2px solid var(--dark);border-left:8px solid var(--teal);padding:14px 18px}
+  .fact:nth-child(3n+2){border-left-color:var(--coral)}
+  .fact:nth-child(3n){border-left-color:var(--mb-purple)}
+  .fact b{font-weight:900;font-size:16px}
+  .fact span{font-weight:700;font-size:16px;line-height:1.5;color:var(--text-mid)}
+  @media (max-width:820px){.fact{grid-template-columns:1fr;gap:4px}}
+  .persona{display:flex;flex-direction:column}
+  .persona .pad{flex:1;display:flex;flex-direction:column}
+  .persona .hmw{margin-top:auto}
+  .hmw b{display:block;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1f7d68;margin-bottom:4px}
+  .eve{border:3px solid var(--dark);box-shadow:4px 4px 0 var(--dark);background:#fff}
+  .eve-h{margin:0;padding:12px 18px;font-weight:900;font-size:16px;border-bottom:3px solid var(--dark)}
+  .eve-before .eve-h{background:#e4e0ea}
+  .eve-after .eve-h{background:var(--mint)}
+  .eve-row{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-bottom:2px dashed var(--lav-mid)}
+  .eve-row:last-child{border-bottom:none}
+  .eve-row .t{flex-shrink:0;font-weight:900;font-size:14px;padding:4px 8px;background:var(--dark);color:#fff;border-radius:4px}
+  .eve-row p{margin:0;font-weight:700;font-size:16px;line-height:1.5}
+  .speed .meta{margin:12px 0 0;display:inline-flex;flex-direction:column;gap:2px;background:var(--dark);color:#fff;padding:8px 12px;border-radius:6px}
+  .speed .meta span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+  .speed .meta b{font-size:18px;font-weight:900}
+  .nextsteps{margin:0;padding:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px}
+  .nextsteps li{counter-increment:n;position:relative;background:#fff;border:2px solid var(--dark);padding:12px 16px 12px 56px}
+  .nextsteps li::before{content:counter(n);position:absolute;left:14px;top:12px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid var(--dark);background:var(--yellow);font-weight:900;font-size:14px}
+  .nextsteps b{display:block;font-weight:900;font-size:16px}
+  .nextsteps span{display:block;font-weight:700;font-size:15px;line-height:1.5;color:var(--text-mid)}
   .jump{background:#fff;border-bottom:3px solid var(--dark);padding:14px 32px;position:sticky;top:0;z-index:5}
   .jump .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:800;font-size:15px}
   .dark{background:var(--dark);color:#fff}
@@ -96,7 +129,6 @@
   .num{display:inline-block;margin-right:8px;color:var(--coral-deep)}
   .speed{border-top:8px solid var(--coral)}
   .speed p{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.5}
-  .speed .meta{font-size:13px;font-weight:900;letter-spacing:.04em;color:var(--text-mid)}
   .swatch{height:72px;border:2px solid var(--dark)}
   .check{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
   .check li{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:700;line-height:1.5}
@@ -136,7 +168,7 @@
 </div>
 <div class="phones" aria-hidden="true">
 <img src="img/hifi/splash-screen.jpg" alt="" class="ph ph1">
-<img src="img/hifi/swipe-deck-match-toast.jpg" alt="" class="ph ph2">
+<img src="img/hifi/swipe-deck.jpg" alt="" class="ph ph2">
 </div>
 </div>
 </section>
@@ -152,14 +184,16 @@
 </section>
 
 <!-- TL;DR -->
-<section class="dark" style="padding:48px 32px">
+<section class="tldr-sec">
 <div class="wrap">
-<p class="eyebrow" style="color:var(--yellow)">TL;DR</p>
-<ul class="boxlist" style="max-width:none">
-<li style="background:transparent;color:#fff;border-color:var(--teal)">"What do you want for dinner?" is a daily negotiation for a lot of people, and decision fatigue was the #1 pain point in my survey</li>
-<li style="background:transparent;color:#fff;border-color:var(--pink)">Everyone swipes yes or no on their own, so nobody has to be the one who picks</li>
-<li style="background:transparent;color:#fff;border-color:var(--yellow)">Done so far: research, synthesis, design principles, user flows, hi-fi screens, and a full brand system. Next: usability testing</li>
-</ul>
+<div class="tldr">
+<p class="tldr-label">TL;DR</p>
+<ol class="tldr-list">
+<li>"What do you want for dinner?" is a daily negotiation for a lot of people. Decision fatigue was the #1 pain point in my survey</li>
+<li>Meatball: everyone swipes yes or no on their own, so nobody has to be the one who picks</li>
+<li>Done so far: research, stats, personas, design principles, user flows, hi-fi screens, and a brand system. Next: usability testing</li>
+</ol>
+</div>
 </div>
 </section>
 
@@ -170,11 +204,11 @@
 <!-- 01 PROBLEM -->
 <section id="problem" class="white">
 <div class="wrap">
-<p class="eyebrow">01 // THE PROBLEM</p>
+<p class="eyebrow section-badge">01 // THE PROBLEM</p>
 <h2>Nobody wants to pick. <span style="color:#c8197d">Everybody has to eat.</span></h2>
 <div class="g4" style="margin-bottom:48px">
-<div class="stat"><b>42%</b><span>named decision fatigue a top pain point (#1)</span></div>
-<div class="stat"><b>53%</b><span>of couples who live together named decision fatigue too</span></div>
+<div class="stat"><b>42%</b><span>said deciding is their #1 dinner pain point</span></div>
+<div class="stat"><b>53%</b><span>for couples who live together, it's even higher</span></div>
 <div class="stat"><b>57%</b><span>have the "what's for dinner" debate several times a week</span></div>
 <div class="stat"><b>41%</b><span>use no app or tool at all to decide</span></div>
 </div>
@@ -188,8 +222,8 @@
 <div style="background:var(--coral);border-bottom:3px solid var(--dark);padding:24px"><img src="img/logo-horizontal.svg" alt="Meatball logo" style="width:100%;max-width:320px;height:auto"></div>
 <div class="pad">
 <h3>Why "Meatball"?</h3>
-<p class="body">Two reasons. "Meet" is hiding in the name, and meeting up is the whole point.</p>
-<p class="body" style="margin:0">And it's what my brain turns into after the fifth round of "I don't care, you pick." Mush. A meatball.</p>
+<p class="body">Because you <b>meet</b> to <b>eat</b>.</p>
+<p class="body" style="margin:0">And because after the fifth round of "I don't care, you pick," my brain is basically a meatball.</p>
 </div>
 </div>
 </div>
@@ -199,7 +233,7 @@
 <!-- 02 RESEARCH -->
 <section id="research">
 <div class="wrap">
-<p class="eyebrow">02 // RESEARCH</p>
+<p class="eyebrow section-badge">02 // RESEARCH</p>
 <h2>111 people on <span style="color:#1f7d68">how they decide</span></h2>
 <div class="g2" style="margin-bottom:40px">
 <div>
@@ -210,7 +244,7 @@
 <div class="stat"><b style="font-size:34px">34%</b><span>two-person households</span></div>
 <div class="stat"><b style="font-size:34px">47%</b><span>groups of 3 or more</span></div>
 <div class="stat"><b style="font-size:34px">52%</b><span>eat with someone who has dietary needs</span></div>
-<div class="stat"><b style="font-size:34px">50%</b><span>of two-person homes negotiate daily</span></div>
+<div class="stat"><b style="font-size:34px">50%</b><span>of two-person homes struggle to decide what to eat every day</span></div>
 </div>
 </div>
 <p style="margin:0 0 16px;font-weight:900;font-size:18px">Six themes from the affinity diagram</p>
@@ -219,29 +253,29 @@
 </div>
 <details class="more">
 <summary>More from the survey</summary>
-<ul class="boxlist">
-<li>Top pain points: decision fatigue (42%), time constraints (38%), dining out costs (37%), grocery costs (36%)</li>
-<li>Groups of 3+ care less about urgency and more about picky eaters and differing preferences</li>
-<li>For two-person homes, time pressure ties decision fatigue as the top pain point</li>
-<li>Most common dietary needs: vegetarian, halal, low-carb/keto</li>
-<li>People who do use tools lean on Instagram, Pinterest, and Yelp, and none of those help two people agree</li>
-</ul>
+<div class="facts">
+<div class="fact"><b>Top pain points</b><span>Decision fatigue 42% · time 38% · dining out costs 37% · grocery costs 36%</span></div>
+<div class="fact"><b>Groups of 3+</b><span>Care less about time, more about picky eaters and different tastes</span></div>
+<div class="fact"><b>Two-person homes</b><span>Time pressure ties decision fatigue for #1</span></div>
+<div class="fact"><b>Dietary needs</b><span>Most common: vegetarian, halal, low-carb/keto</span></div>
+<div class="fact"><b>Tools</b><span>Social media (Instagram, Pinterest) and restaurant review apps (Yelp, Google) lead. None of them help two people agree</span></div>
+</div>
 </details>
 <p style="margin:40px 0 16px;font-weight:900;font-size:18px">What the numbers say</p>
 <p class="body" style="max-width:760px">I ran the survey data through JASP to see which patterns hold up statistically.</p>
 <div class="g2" style="gap:16px;margin-bottom:8px">
 <div class="card pad"><h3>It's who you live with, not age</h3><p class="body" style="margin:0">Living with a partner tracks with negotiating dinner often (rho 0.45). Age seemed to matter until I controlled for partner status. Then it dropped to almost nothing (0.28 to 0.04).</p></div>
 <div class="card pad"><h3>The cook is the decider</h3><p class="body" style="margin:0">Whoever cooks almost always decides what's for dinner (rho 0.73). So Meatball has to make it easy for the cook to bring everyone else in.</p></div>
-<div class="card pad"><h3>Review app users are explorers</h3><p class="body" style="margin:0">They try more new restaurants, even after controlling for age, partner status, and how often they negotiate (adjusted rho 0.27). Future build: ratings on the swipe cards.</p></div>
+<div class="card pad"><h3>Restaurant review app users are explorers</h3><p class="body" style="margin:0">People who use Yelp, Google, or OpenTable try more new restaurants, even after controlling for age, partner status, and how often they negotiate (adjusted rho 0.27). Future build: ratings on the swipe cards.</p></div>
 <div class="card pad"><h3>Where you live doesn't matter</h3><p class="body" style="margin:0">City, suburb, or rural, people are equally open to new places (p = .735). Meatball can work beyond cities.</p></div>
 </div>
 <details class="more">
 <summary>Who this points to</summary>
-<ul class="boxlist">
-<li>Core user: couples who live together. They negotiate dinner the most</li>
-<li>Not an early audience: households of 4 or more. Only 16% use review apps, vs. 48% of people who live alone</li>
-<li>Caveat: some groups are small (rural n=9), so treat these as directional</li>
-</ul>
+<div class="facts">
+<div class="fact"><b>Core user</b><span>Couples who live together. They negotiate dinner the most</span></div>
+<div class="fact"><b>Not an early audience</b><span>Households of 4+. Only 16% use restaurant review apps, vs. 48% of people who live alone</span></div>
+<div class="fact"><b>Caveat</b><span>Some groups are small (rural n=9). Treat these as directional</span></div>
+</div>
 </details>
 <p class="files" style="margin:24px 0 0"><a href="files/affinity-diagram.pdf" target="_blank" rel="noopener">Affinity diagram (PDF) ↗</a><a href="files/statistical-findings.pdf" target="_blank" rel="noopener">Statistical findings (PDF) ↗</a></p>
 </div>
@@ -250,63 +284,66 @@
 <!-- 03 PEOPLE -->
 <section id="people" class="white">
 <div class="wrap">
-<p class="eyebrow">03 // THE PEOPLE</p>
+<p class="eyebrow section-badge">03 // THE PEOPLE</p>
 <h2>Meet the three <span style="color:#c8197d">non-pickers</span></h2>
 <div class="g3">
-<div class="card">
+<div class="card persona">
 <div class="persona-top" style="background:var(--coral-soft)">Robin, the Negotiator<small>37 · teacher · married, 2 kids</small></div>
 <div class="pad">
 <p class="quote">"We go back and forth for 20 minutes and end up at the same 3 places."</p>
-<p class="hmw">HMW help families with competing preferences reach a decision that feels fair, without one person carrying it?</p>
+<p class="hmw"><b>How might we</b> help families with competing preferences reach a decision that feels fair, without one person carrying it?</p>
 </div>
 </div>
-<div class="card">
+<div class="card persona">
 <div class="persona-top" style="background:var(--mint)">Jordan, the Exhausted Decider<small>29 · marketing coordinator · 2-person home</small></div>
 <div class="pad">
 <p class="quote">"I always end up picking, even when I ask for input."</p>
-<p class="hmw">HMW help the default decider reach a mutual choice without doing all the research alone?</p>
+<p class="hmw"><b>How might we</b> help the default decider reach a mutual choice without doing all the research alone?</p>
 </div>
 </div>
-<div class="card">
+<div class="card persona">
 <div class="persona-top" style="background:var(--lav-mid)">Casey, the Avoider<small>32 · office administrator · married</small></div>
 <div class="pad">
 <p class="quote">"What if I pick something and we don't like it?"</p>
-<p class="hmw">HMW help avoiders share real preferences without the pressure of being the one who picks?</p>
+<p class="hmw"><b>How might we</b> help avoiders share real preferences without the pressure of being the one who picks?</p>
 </div>
 </div>
 </div>
 <p class="cap" style="margin-top:20px">Personas are composites built from the survey data.</p>
 <details class="more">
-<summary>Casey's evening, before and after</summary>
+<summary>Casey's evening, without and with Meatball</summary>
+<p class="body" style="max-width:760px">Casey is the Avoider. Open-ended questions make her freeze, so the same weeknight plays out over and over.</p>
 <div class="g2">
-<ul class="boxlist">
-<li><b>Before, 6:30pm:</b> partner asks "What do you want for dinner?" Casey freezes</li>
-<li><b>6:32pm:</b> opens a food app, every option brings up a new worry, closes it</li>
-<li><b>6:50pm:</b> "I don't know, whatever you want." Same loop as last night</li>
-</ul>
-<ul class="boxlist">
-<li><b>After, 6:30pm:</b> partner has already swiped and hands Casey the phone</li>
-<li><b>6:32pm:</b> one card at a time, just yes or no. Too simple to spiral on</li>
-<li><b>6:35pm:</b> matches pop up. Casey keeps swiping because it feels easy</li>
-</ul>
+<div class="eve eve-before">
+<p class="eve-h">Without Meatball</p>
+<div class="eve-row"><span class="t">6:30</span><p>Her partner asks "What do you want for dinner?" Casey freezes</p></div>
+<div class="eve-row"><span class="t">6:32</span><p>She opens a food app. Every option brings up a new worry. She closes it</p></div>
+<div class="eve-row"><span class="t">6:50</span><p>"I don't know, whatever you want." Same loop as last night</p></div>
+</div>
+<div class="eve eve-after">
+<p class="eve-h">With Meatball</p>
+<div class="eve-row"><span class="t">6:30</span><p>Her partner has already swiped and hands Casey the phone</p></div>
+<div class="eve-row"><span class="t">6:32</span><p>One card at a time, just yes or no. Too simple to spiral on</p></div>
+<div class="eve-row"><span class="t">6:35</span><p>They have a match. Nobody had to pick</p></div>
+</div>
 </div>
 </details>
-<p class="files" style="margin:24px 0 0"><a href="files/empathy-maps.pdf" target="_blank" rel="noopener">Empathy maps ↗</a><a href="files/how-might-we.pdf" target="_blank" rel="noopener">POV + HMW ↗</a><a href="files/journey-maps.pdf" target="_blank" rel="noopener">Journey maps ↗</a></p>
+<p class="files" style="margin:24px 0 0"><a href="files/empathy-maps.pdf" target="_blank" rel="noopener">Empathy maps ↗</a><a href="files/how-might-we.pdf" target="_blank" rel="noopener">POV + How Might We ↗</a><a href="files/journey-maps.pdf" target="_blank" rel="noopener">Journey maps ↗</a></p>
 </div>
 </section>
 
 <!-- 04 PRINCIPLES -->
 <section id="principles">
 <div class="wrap">
-<p class="eyebrow">04 // DESIGN PRINCIPLES</p>
+<p class="eyebrow section-badge">04 // DESIGN PRINCIPLES</p>
 <h2>Six rules, <span style="color:#1f7d68">each tied to the data</span></h2>
 <ol class="princ" style="margin:0;padding:0">
 <li><b><span class="num">01</span>This isn't the first time they've had this conversation</b><span>Design for the tenth time, not the first. No required account, smart defaults</span></li>
 <li><b><span class="num">02</span>The spark comes from seeing, not thinking</b><span>Cards lead with a photo. Image first, name second, details third</span></li>
-<li><b><span class="num">03</span>Read the room</b><span>Couples want relief, groups want a game. Small match toasts while swiping, big celebration only when you commit</span></li>
+<li><b><span class="num">03</span>Read the room</b><span>Couples want relief, groups want a game. The match count ticks up live while you swipe, and the big celebration waits until you commit</span></li>
 <li><b><span class="num">04</span>Don't assume who's at the table</b><span>No "date night" copy, no cap on group size</span></li>
-<li><b><span class="num">05</span>Design for the shortest fuse in the room</b><span>Three filters visible by default. A card you can read in under a second</span></li>
-<li><b><span class="num">06</span>Accessible by default, not by exception</b><span>WCAG AA contrast, 44px touch targets, reduced motion respected, delivery as a top filter for people without a ride</span></li>
+<li><b><span class="num">05</span>Design for the shortest fuse in the room</b><span>If one person is hangry or overwhelmed, the whole group stalls. So the app is built for that person first: three filters up front, and a card you can read in under a second</span></li>
+<li><b><span class="num">06</span>Accessible by default, not by exception</b><span>The goal: WCAG AA contrast, 44px touch targets, and respect for reduced motion. Delivery is a top filter for people without a ride. Still to be checked in testing</span></li>
 </ol>
 <p class="files" style="margin:24px 0 0"><a href="files/design-principles.pdf" target="_blank" rel="noopener">Full design principles (PDF) ↗</a></p>
 </div>
@@ -315,23 +352,23 @@
 <!-- 05 DESIGN -->
 <section id="design" class="white">
 <div class="wrap">
-<p class="eyebrow">05 // THE DESIGN</p>
+<p class="eyebrow section-badge">05 // THE DESIGN</p>
 <h2>Three speeds for <span style="color:#c8197d">three moods</span></h2>
 <div class="g3" style="margin-bottom:48px">
 <div class="card pad speed">
 <h3>Feelin' lucky?</h3>
 <p>Solo, zero setup. One suggestion at a time. After 3 rolls it switches to browse mode</p>
-<p class="meta">~10 SECONDS</p>
+<p class="meta"><span>Est. decision time</span><b>~10 seconds</b></p>
 </div>
 <div class="card pad speed" style="border-top-color:var(--mb-purple)">
 <h3>Swipe Together</h3>
 <p>The main flow. Pass one phone around, or share a code so everyone swipes on their own device</p>
-<p class="meta">~2–5 MINUTES</p>
+<p class="meta"><span>Est. decision time</span><b>~2–5 minutes</b></p>
 </div>
 <div class="card pad speed" style="border-top-color:var(--teal)">
 <h3>Just Browse</h3>
 <p>Set filters, scroll a list. For people who want to look, not play</p>
-<p class="meta">NO CLOCK</p>
+<p class="meta"><span>Est. decision time</span><b>No clock</b></p>
 </div>
 </div>
 
@@ -339,7 +376,7 @@
 <div class="g4" style="margin-bottom:24px">
 <figure><img class="shot phone" src="img/hifi/splash-screen.jpg" alt="Meatball splash screen with three options: Feelin Lucky, Swipe Together, Just Browse" loading="lazy"><figcaption>Splash: pick your speed</figcaption></figure>
 <figure><img class="shot phone" src="img/hifi/filter-sheet.jpg" alt="Set your filters sheet with dietary, location, and price options" loading="lazy"><figcaption>Filters, set once</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/swipe-deck-match-toast.jpg" alt="Swipe deck with a small It's a match toast at the top" loading="lazy"><figcaption>Match toast, swiping keeps going</figcaption></figure>
+<figure><img class="shot phone" src="img/hifi/swipe-deck.jpg" alt="Swipe deck showing a restaurant card with pass and like buttons" loading="lazy"><figcaption>Swipe: yes or no, one card at a time</figcaption></figure>
 <figure><img class="shot phone" src="img/hifi/match-result-screen.jpg" alt="Matches screen listing restaurants you both said yes to" loading="lazy"><figcaption>Matches: you both said yes</figcaption></figure>
 <figure><img class="shot phone" src="img/hifi/match-result-screen-confirmation.jpg" alt="Celebration card reading You're going to Brownies" loading="lazy"><figcaption>The big moment: you're going</figcaption></figure>
 <figure><img class="shot phone" src="img/hifi/lucky-deck.jpg" alt="Feelin Lucky single suggestion with roll again and let's go buttons" loading="lazy"><figcaption>Feelin' Lucky, roll 1 of 3</figcaption></figure>
@@ -383,8 +420,7 @@
 <summary>Brand system</summary>
 <div class="g2">
 <div>
-<p class="body">Warm, direct, and a little amused by how silly the dinner problem is. Meatball has its own look so it doesn't read as TomiUX. The purple is the one shared thread.</p>
-<p class="body" style="margin:0">The guidelines cover color ramps, contrast pairs, components, motion, voice, and prompt patterns for AI build tools.</p>
+<p class="body" style="margin:0">Warm, direct, and a little amused by how silly the dinner problem is.</p>
 </div>
 <div class="g3" style="gap:10px">
 <div><div class="swatch" style="background:#E47359"></div><p class="cap">Coral #E47359</p></div>
@@ -396,14 +432,14 @@
 </div>
 </div>
 </details>
-<p class="files" style="margin:24px 0 0"><a href="files/user-flows.pdf" target="_blank" rel="noopener">Full user flow (PDF) ↗</a></p>
+<p class="files" style="margin:24px 0 0"><a href="files/user-flows.pdf" target="_blank" rel="noopener">Early user flow (PDF) ↗</a></p>
 </div>
 </section>
 
 <!-- 06 STATUS -->
 <section id="status">
 <div class="wrap">
-<p class="eyebrow">06 // WHERE IT STANDS</p>
+<p class="eyebrow section-badge">06 // WHERE IT STANDS</p>
 <h2>Still cooking</h2>
 <div class="g2">
 <div>
@@ -421,13 +457,13 @@
 </div>
 <div>
 <p style="margin:0 0 14px;font-weight:900;font-size:18px">Next</p>
-<ul class="check next">
-<li><i>→</i>Clickable hi-fi prototype</li>
-<li><i>→</i>5-second test, 3–5 people, A/B on the tagline: "Swipe together. Eat together." vs. "Swipe. Meet. Eat."</li>
-<li><i>→</i>Usability test, 3–5 people</li>
-<li><i>→</i>Test whether cards should show every tag or only the unusual ones</li>
-<li><i>→</i>Brand guidelines v4 from test results</li>
-</ul>
+<ol class="nextsteps">
+<li><b>Clickable hi-fi prototype</b><span>Built in Lovable</span></li>
+<li><b>5-second test</b><span>3–5 people. Does the first screen make it clear what Meatball does?</span></li>
+<li><b>Usability test</b><span>3–5 people. Can they start a group, swipe, and land on a match without help?</span></li>
+<li><b>Card detail test</b><span>Should cards show every tag, or only the unusual ones?</span></li>
+<li><b>Brand guidelines v4</b><span>Updated from what testing shows</span></li>
+</ol>
 </div>
 </div>
 </div>
@@ -436,7 +472,7 @@
 <!-- RESEARCH DIRECTION (collapsed) -->
 <section id="direction" class="white">
 <div class="wrap">
-<p class="eyebrow">BEYOND THE APP</p>
+<p class="eyebrow section-badge">07 // BEYOND THE APP</p>
 <h2>Where this research <span style="color:#1f7d68">goes next</span></h2>
 <p class="body" style="max-width:760px">Meatball is about one moment: an open-ended question that makes people freeze. That moment shows up in a lot more places than dinner.</p>
 <details class="more">

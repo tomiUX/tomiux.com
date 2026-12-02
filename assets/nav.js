@@ -320,6 +320,7 @@
     '        <a href="https://tomiux.com/yelp/" role="menuitem"><span class="nav-dropdown-tag" aria-hidden="true">RESEARCH</span> Yelp Usability Study</a>',
     '      </div>',
     '    </li>',
+    '    <li><a href="https://tomiux.com/meatball/">Meatball</a></li>',
     '    <li><a href="https://tomiux.com/#extra-credit">Mini Audits</a></li>',
     '    <li><a href="https://tomiux.com/#about">About</a></li>',
     '    <li><a href="https://tomiux.com/#contact">Contact</a></li>',
