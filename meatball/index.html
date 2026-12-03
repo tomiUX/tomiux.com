@@ -117,6 +117,8 @@
   .nextsteps li::before{content:counter(n);position:absolute;left:14px;top:12px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid var(--dark);background:var(--yellow);font-weight:900;font-size:14px}
   .nextsteps b{display:block;font-weight:900;font-size:16px}
   .nextsteps span{display:block;font-weight:700;font-size:15px;line-height:1.5;color:var(--text-mid)}
+  a.ql{color:inherit;text-decoration:none;border-bottom:1px dotted transparent}
+  a.ql:hover,a.ql:focus-visible{border-bottom-color:currentColor}
   .appgrid{gap:28px}
   .shot.app{aspect-ratio:728/1636;object-fit:cover;object-position:top;border-radius:22px;border:6px solid var(--dark);box-shadow:6px 6px 0 var(--coral)}
   .appgrid figure:nth-child(even) .shot.app{box-shadow:6px 6px 0 var(--mb-purple)}
@@ -380,7 +382,7 @@
 </div>
 
 <p style="margin:0 0 16px;font-weight:900;font-size:22px">The prototype</p>
-<div class="g3 appgrid" style="margin-bottom:48px">
+<div class="g3 appgrid" id="prototype" style="margin-bottom:48px">
 <figure><img class="shot phone app" src="img/app/home.jpg" alt="Meatball home screen with Feelin lucky, Swipe together, Just browse, a How it works panel, and Join with a code" loading="lazy"><figcaption>Home: pick your speed</figcaption></figure>
 <figure><img class="shot phone app" src="img/app/shareable.jpg" alt="Swipe together setup in Shareable mode with group name, your name, and swiping pace" loading="lazy"><figcaption>Set up a group to share</figcaption></figure>
 <figure><img class="shot phone app" src="img/app/card.jpg" alt="Restaurant card for Earl of Sandwich with dietary tags, price, rating, and pass and like buttons" loading="lazy"><figcaption>Swipe yes or no</figcaption></figure>
@@ -412,7 +414,7 @@
 </div>
 </div>
 
-<details class="more">
+<details class="more" id="brand">
 <summary>Brand system</summary>
 <div class="g2">
 <div>
@@ -441,14 +443,14 @@
 <div>
 <p style="margin:0 0 14px;font-weight:900;font-size:18px">Done</p>
 <ul class="check done">
-<li><i>✓</i>Survey, n=111</li>
-<li><i>✓</i>Statistical analysis in JASP</li>
-<li><i>✓</i>Affinity diagram, empathy maps, journey maps</li>
-<li><i>✓</i>POV + How Might We statements</li>
-<li><i>✓</i>Six design principles</li>
-<li><i>✓</i>User flow for all three speeds</li>
-<li><i>✓</i>Mid-fi screens, then hi-fi</li>
-<li><i>✓</i>Brand guidelines v3.2</li>
+<li><i>✓</i><a class="ql" href="#research">Survey, n=111</a></li>
+<li><i>✓</i><a class="ql" href="files/statistical-findings.pdf" target="_blank" rel="noopener">Statistical analysis in JASP</a></li>
+<li><i>✓</i><span><a class="ql" href="files/affinity-diagram.pdf" target="_blank" rel="noopener">Affinity diagram</a>, <a class="ql" href="files/empathy-maps.pdf" target="_blank" rel="noopener">empathy maps</a>, <a class="ql" href="files/journey-maps.pdf" target="_blank" rel="noopener">journey maps</a></span></li>
+<li><i>✓</i><a class="ql" href="files/how-might-we.pdf" target="_blank" rel="noopener">POV + How Might We statements</a></li>
+<li><i>✓</i><a class="ql" href="#principles">Six design principles</a></li>
+<li><i>✓</i><a class="ql" href="files/user-flows.pdf" target="_blank" rel="noopener">User flow for all three speeds</a></li>
+<li><i>✓</i><a class="ql" href="#prototype">Mid-fi screens, then hi-fi</a></li>
+<li><i>✓</i><a class="ql" href="#brand" onclick="document.getElementById('brand').open=true">Brand guidelines v3.2</a></li>
 </ul>
 </div>
 <div>
