@@ -117,6 +117,10 @@
   .nextsteps li::before{content:counter(n);position:absolute;left:14px;top:12px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid var(--dark);background:var(--yellow);font-weight:900;font-size:14px}
   .nextsteps b{display:block;font-weight:900;font-size:16px}
   .nextsteps span{display:block;font-weight:700;font-size:15px;line-height:1.5;color:var(--text-mid)}
+  .appgrid{gap:28px}
+  .shot.app{aspect-ratio:728/1636;object-fit:cover;object-position:top;border-radius:22px;border:6px solid var(--dark);box-shadow:6px 6px 0 var(--coral)}
+  .appgrid figure:nth-child(even) .shot.app{box-shadow:6px 6px 0 var(--mb-purple)}
+  @media (min-width:821px){.appgrid{max-width:900px}}
   .jump{background:#fff;border-bottom:3px solid var(--dark);padding:14px 32px;position:sticky;top:0;z-index:5}
   .jump .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:800;font-size:15px}
   .dark{background:var(--dark);color:#fff}
@@ -169,8 +173,8 @@
 <p class="hero-fourth"><b>Meatball is the fourth way.</b> Everyone swipes, and the app finds the overlap.</p>
 </div>
 <div class="phones" aria-hidden="true">
-<img src="img/hifi/splash-screen.jpg" alt="" class="ph ph1">
-<img src="img/hifi/swipe-deck.jpg" alt="" class="ph ph2">
+<img src="img/app/home.jpg" alt="" class="ph ph1">
+<img src="img/app/card.jpg" alt="" class="ph ph2">
 </div>
 </div>
 </section>
@@ -375,26 +379,15 @@
 </div>
 </div>
 
-<p style="margin:0 0 16px;font-weight:900;font-size:22px">Hi-fi screens</p>
-<div class="g4" style="margin-bottom:24px">
-<figure><img class="shot phone" src="img/hifi/splash-screen.jpg" alt="Meatball splash screen with three options: Feelin Lucky, Swipe Together, Just Browse" loading="lazy"><figcaption>Splash: pick your speed</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/filter-sheet.jpg" alt="Set your filters sheet with dietary, location, and price options" loading="lazy"><figcaption>Filters, set once</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/swipe-deck.jpg" alt="Swipe deck showing a restaurant card with pass and like buttons" loading="lazy"><figcaption>Swipe: yes or no, one card at a time</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/match-result-screen.jpg" alt="Matches screen listing restaurants you both said yes to" loading="lazy"><figcaption>Matches: you both said yes</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/match-result-screen-confirmation.jpg" alt="Celebration card reading You're going to Brownies" loading="lazy"><figcaption>The big moment: you're going</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/lucky-deck.jpg" alt="Feelin Lucky single suggestion with roll again and let's go buttons" loading="lazy"><figcaption>Feelin' Lucky, roll 1 of 3</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/pass-play.jpg" alt="Pass the phone to the next user screen" loading="lazy"><figcaption>Pass + Play on one phone</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/match-screen-tie-breaker.jpg" alt="Tie breaker spinner wheel" loading="lazy"><figcaption>Can't decide? Spin for it</figcaption></figure>
+<p style="margin:0 0 16px;font-weight:900;font-size:22px">The prototype</p>
+<div class="g3 appgrid" style="margin-bottom:48px">
+<figure><img class="shot phone app" src="img/app/home.jpg" alt="Meatball home screen with Feelin lucky, Swipe together, Just browse, a How it works panel, and Join with a code" loading="lazy"><figcaption>Home: pick your speed</figcaption></figure>
+<figure><img class="shot phone app" src="img/app/shareable.jpg" alt="Swipe together setup in Shareable mode with group name, your name, and swiping pace" loading="lazy"><figcaption>Set up a group to share</figcaption></figure>
+<figure><img class="shot phone app" src="img/app/card.jpg" alt="Restaurant card for Earl of Sandwich with dietary tags, price, rating, and pass and like buttons" loading="lazy"><figcaption>Swipe yes or no</figcaption></figure>
+<figure><img class="shot phone app" src="img/app/done.jpg" alt="That's everyone screen with a View matches button" loading="lazy"><figcaption>Done swiping</figcaption></figure>
+<figure><img class="shot phone app" src="img/app/matches.jpg" alt="Group picks list showing which restaurants everyone liked" loading="lazy"><figcaption>Matches, with how many agreed</figcaption></figure>
+<figure><img class="shot phone app" src="img/app/going.jpg" alt="We're going here screen for Sushi Samba with Share and Google Maps buttons" loading="lazy"><figcaption>The pick, ready to share</figcaption></figure>
 </div>
-<details class="more" style="margin:0 0 40px">
-<summary>Edge cases and error states</summary>
-<div class="g4">
-<figure><img class="shot phone" src="img/hifi/splash-join-modal-invalid-code.jpg" alt="Join with a code modal showing an invalid code error" loading="lazy"><figcaption>Invalid join code</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/swipe-deck-leave-dialog.jpg" alt="Leave this session dialog with pause or leave options" loading="lazy"><figcaption>Leaving mid-session</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/swipe-deck-end-of-deck.jpg" alt="That's everything screen at the end of the deck" loading="lazy"><figcaption>End of the deck</figcaption></figure>
-<figure><img class="shot phone" src="img/hifi/match-screen-tie-breaker-final.jpg" alt="Tie breaker result reading Chef Jefes" loading="lazy"><figcaption>Tie breaker result</figcaption></figure>
-</div>
-</details>
 
 <p style="margin:0 0 16px;font-weight:900;font-size:22px">Decisions I made on purpose</p>
 <div class="g2">
@@ -462,17 +455,18 @@
 <p style="margin:0 0 14px;font-weight:900;font-size:18px">Next</p>
 <ol class="nextsteps">
 <li><b>Clickable prototype</b><span>Built in Lovable, set up so testers can try group flows on their own</span></li>
-<li><b>Usability test</b><span>Four tests in one session. Two groups, neurotypical and neurodivergent (self-reported), with 5–7 people each. Screen and audio recorded</span></li>
+<li><b>Usability test</b><span>Built in Lyssna, with think-aloud recording. Two groups, neurotypical and neurodivergent (self-reported), with 5–7 people each. Screen and audio recorded</span></li>
 </ol>
 <details class="more">
-<summary>The four tests (draft)</summary>
+<summary>The study, step by step (draft)</summary>
 <div class="facts">
-<div class="fact"><b>1. 5-second test</b><span>A quick look at a restaurant card. Is there enough info to vote, or too much? What matters, and what doesn't?</span></div>
-<div class="fact"><b>2. In-Person mode</b><span>Using the app's In-Person mode, get to the Matches page and choose a place to eat. Bonus: can they figure out the tie breaker?</span></div>
-<div class="fact"><b>3. Virtual group</b><span>Join with a shared code, reach the Matches screen, and get the final pick from the group owner, Nancy</span></div>
-<div class="fact"><b>4. Form their own group</b><span>Set options for the group, like $ and $$ only, good for kids, open for dinner</span></div>
-<div class="fact"><b>Wrap-up</b><span>A SUS questionnaire to rate the whole app</span></div>
-<div class="fact"><b>Guidance</b><span>Light framing only. One sentence on the home screen, badges on simulated group members, no arrows or tooltips</span></div>
+<div class="fact"><b>Demographic questions</b><span>Age, household size, how often they decide where to eat, and whether they identify as neurodivergent (new for this round)</span></div>
+<div class="fact"><b>1. 5-second test: home</b><span>What do people think the app is for, and what stands out?</span></div>
+<div class="fact"><b>2. 5-second test: card</b><span>A quick look at a restaurant card. Is there enough info to vote, or too much? What matters, and what doesn't?</span></div>
+<div class="fact"><b>3. In-Person mode</b><span>Using the live prototype, pick a restaurant together on one phone. Bonus: do they find the tie breaker?</span></div>
+<div class="fact"><b>4. Virtual group</b><span>Navigation test. After swiping on their own phone, find the group's matches, pick one, and share it</span></div>
+<div class="fact"><b>5. Create a Shareable group</b><span>Navigation test. Set up a group with a 3-minute Speed Round and share the code</span></div>
+<div class="fact"><b>Wrap-up</b><span>SUS questionnaire to rate the whole app</span></div>
 </div>
 </details>
 </div>
