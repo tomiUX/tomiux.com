@@ -250,7 +250,7 @@
     #tomiux-jump a[aria-current="true"] .tj-num { color: #0a0520; }
     #tomiux-jump .tj-toggle { display: none; }
     @media (min-width: 1500px) {
-      #tomiux-jump { opacity: 1; pointer-events: auto; left: 16px; top: 50%; transform: translateY(-50%); width: 190px; max-height: 80vh; overflow-y: auto; background: rgba(255,255,255,0.96); border: 3px solid #0a0520; box-shadow: 4px 4px 0 #0a0520; border-radius: 10px; padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem); }
+      #tomiux-jump { left: 16px; top: 50%; transform: translateY(-50%); width: 190px; max-height: 80vh; overflow-y: auto; background: rgba(255,255,255,0.96); border: 3px solid #0a0520; box-shadow: 4px 4px 0 #0a0520; border-radius: 10px; padding: var(--space-3, 0.75rem) var(--space-2, 0.5rem); }
     }
     @media (max-width: 1499px) {
       #tomiux-jump { left: 16px; top: 84px; max-width: calc(100vw - 32px); }
@@ -500,7 +500,7 @@
       for (var i = 0; i < items.length; i++) { if (items[i].el.getBoundingClientRect().top - line <= 0) idx = i; }
       var nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (nearBottom) idx = items.length - 1;
-      wrap.classList.toggle('show', window.scrollY > 240);
+      wrap.classList.toggle('show', items[0].el.getBoundingClientRect().top <= window.innerHeight * 0.6);
       if (idx === active) return;
       active = idx;
       links.forEach(function (a, i) { if (i === idx) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
