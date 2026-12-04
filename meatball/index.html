@@ -101,6 +101,7 @@
   .persona .pad{flex:1;display:flex;flex-direction:column}
   .persona .hmw{margin-top:auto}
   .hmw b{display:block;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1f7d68;margin-bottom:4px}
+  .eve-name{margin:8px 0 6px;font-weight:900;font-size:18px;padding-left:12px;border-left:6px solid}
   .eve{border:3px solid var(--dark);box-shadow:4px 4px 0 var(--dark);background:#fff}
   .eve-h{margin:0;padding:12px 18px;font-weight:900;font-size:16px;border-bottom:3px solid var(--dark)}
   .eve-before .eve-h{background:#e4e0ea}
@@ -289,9 +290,9 @@
 <details class="more">
 <summary>Who this points to</summary>
 <div class="facts">
-<div class="fact"><b>Core user</b><span>Couples who live together. They negotiate dinner the most</span></div>
-<div class="fact"><b>Early adopters</b><span>People who already use Yelp, Google, or OpenTable. They try new places more often</span></div>
-<div class="fact"><b>Not an early audience</b><span>Households of 4+. Only 16% use restaurant review apps, vs. 48% of people who live alone</span></div>
+<div class="fact"><b>Design for the cook</b><span>Whoever cooks usually makes the call (rho 0.73). Meatball lets them share the decision without giving up the kitchen</span></div>
+<div class="fact"><b>It's not a generation thing</b><span>Age only looked like it mattered. Once partner status was in, it dropped to almost nothing, so Meatball doesn't need to target an age group</span></div>
+<div class="fact"><b>Big households want less, not more</b><span>Homes of 4+ barely use review apps (16% vs. 48% of people who live alone). For them, fewer details and faster rounds beat more reviews</span></div>
 </div>
 </details>
 <p class="files" style="margin:24px 0 0"><a href="files/affinity-diagram.pdf" target="_blank" rel="noopener">Affinity diagram (PDF) ↗</a><a href="files/statistical-findings.pdf" target="_blank" rel="noopener">Statistical findings (PDF) ↗</a></p>
@@ -328,9 +329,42 @@
 </div>
 <p class="cap" style="margin-top:20px">Personas are composites built from the survey data.</p>
 <details class="more">
-<summary>Casey's evening, without and with Meatball</summary>
-<p class="body" style="max-width:760px">Casey is the Avoider. Open-ended questions make her freeze, so the same weeknight plays out over and over.</p>
-<div class="g2">
+<summary>Their evenings, without and with Meatball</summary>
+<p class="eve-name" style="border-left-color:var(--coral-soft)">Robin, the Negotiator</p>
+<p class="body" style="max-width:760px">Robin's family of four has a different favorite each night, so dinner turns into a debate.</p>
+<div class="g2" style="margin-bottom:36px">
+<div class="eve eve-before">
+<p class="eve-h">Without Meatball</p>
+<div class="eve-row"><span class="t">5:45</span><p>The kids want pizza, Robin's partner wants Thai, and Robin wants something new</p></div>
+<div class="eve-row"><span class="t">5:50</span><p>Twenty minutes of back and forth. Nobody gives an inch</p></div>
+<div class="eve-row"><span class="t">6:10</span><p>They land on one of the same 3 places. Nobody's thrilled</p></div>
+</div>
+<div class="eve eve-after">
+<p class="eve-h">With Meatball</p>
+<div class="eve-row"><span class="t">5:45</span><p>Robin passes the phone around. Everyone swipes yes or no on their own</p></div>
+<div class="eve-row"><span class="t">5:50</span><p>Matches show what the whole family already liked</p></div>
+<div class="eve-row"><span class="t">5:52</span><p>Two places tie, so they spin the wheel. Done in minutes, no debate</p></div>
+</div>
+</div>
+<p class="eve-name" style="border-left-color:var(--mint)">Jordan, the Exhausted Decider</p>
+<p class="body" style="max-width:760px">Jordan always asks for input and always ends up deciding anyway.</p>
+<div class="g2" style="margin-bottom:36px">
+<div class="eve eve-before">
+<p class="eve-h">Without Meatball</p>
+<div class="eve-row"><span class="t">6:00</span><p>Jordan texts their partner: "Where do you want to eat?" The reply: "I'm good with whatever"</p></div>
+<div class="eve-row"><span class="t">6:05</span><p>Jordan checks menus, reviews, and hours, all alone</p></div>
+<div class="eve-row"><span class="t">6:20</span><p>Jordan picks. If it's bad, it's on Jordan</p></div>
+</div>
+<div class="eve eve-after">
+<p class="eve-h">With Meatball</p>
+<div class="eve-row"><span class="t">6:00</span><p>Jordan sends a group code. Their partner swipes on the way home</p></div>
+<div class="eve-row"><span class="t">6:05</span><p>Jordan swipes too, without researching anything first</p></div>
+<div class="eve-row"><span class="t">6:10</span><p>Jordan has final say, but only from places they both liked</p></div>
+</div>
+</div>
+<p class="eve-name" style="border-left-color:var(--lav-mid)">Casey, the Avoider</p>
+<p class="body" style="max-width:760px">Open-ended questions make Casey freeze, so the same weeknight plays out over and over.</p>
+<div class="g2" style="margin-bottom:36px">
 <div class="eve eve-before">
 <p class="eve-h">Without Meatball</p>
 <div class="eve-row"><span class="t">6:30</span><p>Her partner asks "What do you want for dinner?" Casey freezes</p></div>
@@ -341,7 +375,7 @@
 <p class="eve-h">With Meatball</p>
 <div class="eve-row"><span class="t">6:30</span><p>Her partner has already swiped and hands Casey the phone</p></div>
 <div class="eve-row"><span class="t">6:32</span><p>One card at a time, just yes or no. Too simple to spiral on</p></div>
-<div class="eve-row"><span class="t">6:35</span><p>They have a match. Nobody had to pick</p></div>
+<div class="eve-row"><span class="t">6:35</span><p>They pick from places they both liked. Casey never had to come up with an answer</p></div>
 </div>
 </div>
 </details>
