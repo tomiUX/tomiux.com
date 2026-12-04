@@ -158,7 +158,7 @@
   .evebtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
   .evebtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:900;font-size:15px;color:var(--dark);background:var(--yellow);border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark);border-radius:6px;padding:10px 16px}
   .evebtn::after{content:'▾';transition:transform .15s}
-  .evebtn[aria-expanded="true"]{background:var(--lav-mid)}
+  .evebtn[aria-expanded="true"]{transform:translate(3px,3px);box-shadow:none;text-decoration:underline;text-underline-offset:3px}
   .evebtn[aria-expanded="true"]::after{transform:rotate(180deg)}
   .evebtn:focus-visible{outline:3px solid var(--mb-purple);outline-offset:2px}
   details.more>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:900;font-size:15px;color:var(--dark);background:var(--yellow);border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark);border-radius:6px;padding:10px 16px}
@@ -337,7 +337,7 @@
 <p class="cap" style="margin-top:20px">Personas are composites built from the survey data.</p>
 <div class="evetabs">
 <p class="evetabs-label">Their evenings, without and with Meatball</p>
-<div class="evebtns"><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-robin">Robin</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-jordan">Jordan</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-casey">Casey</button></div>
+<div class="evebtns"><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-robin" style="background:var(--coral-soft)">Robin</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-jordan" style="background:var(--mint)">Jordan</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-casey" style="background:var(--lav-mid)">Casey</button></div>
 <div class="evepanel" id="eve-robin" hidden>
 <p class="body" style="max-width:760px">Robin's family of four has a different favorite each night, so dinner turns into a debate.</p>
 <div class="g2">
