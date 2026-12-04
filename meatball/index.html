@@ -153,6 +153,14 @@
   .next i{background:#fff}
   .files a{display:inline-block;margin:0 14px 8px 0;font-weight:800;font-size:15px}
   details.more{margin-top:16px}
+  .evetabs{margin-top:16px}
+  .evetabs-label{margin:0 0 10px;font-weight:900;font-size:15px}
+  .evebtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .evebtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;font-weight:900;font-size:15px;color:var(--dark);background:var(--yellow);border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark);border-radius:6px;padding:10px 16px}
+  .evebtn::after{content:'▾';transition:transform .15s}
+  .evebtn[aria-expanded="true"]{background:var(--lav-mid)}
+  .evebtn[aria-expanded="true"]::after{transform:rotate(180deg)}
+  .evebtn:focus-visible{outline:3px solid var(--mb-purple);outline-offset:2px}
   details.more>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:900;font-size:15px;color:var(--dark);background:var(--yellow);border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark);border-radius:6px;padding:10px 16px}
   details.more>summary::-webkit-details-marker{display:none}
   details.more>summary::after{content:'▾';transition:transform .15s}
@@ -327,8 +335,10 @@
 </div>
 </div>
 <p class="cap" style="margin-top:20px">Personas are composites built from the survey data.</p>
-<details class="more">
-<summary>Robin's evening, without and with Meatball</summary>
+<div class="evetabs">
+<p class="evetabs-label">Their evenings, without and with Meatball</p>
+<div class="evebtns"><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-robin">Robin's evening</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-jordan">Jordan's evening</button><button type="button" class="evebtn" aria-expanded="false" aria-controls="eve-casey">Casey's evening</button></div>
+<div class="evepanel" id="eve-robin" hidden>
 <p class="body" style="max-width:760px">Robin's family of four has a different favorite each night, so dinner turns into a debate.</p>
 <div class="g2">
 <div class="eve eve-before">
@@ -344,9 +354,8 @@
 <div class="eve-row"><span class="t">5:52</span><p>Two places tie, so they spin the wheel. Done in minutes, no debate</p></div>
 </div>
 </div>
-</details>
-<details class="more">
-<summary>Jordan's evening, without and with Meatball</summary>
+</div>
+<div class="evepanel" id="eve-jordan" hidden>
 <p class="body" style="max-width:760px">Jordan always asks for input and always ends up deciding anyway.</p>
 <div class="g2">
 <div class="eve eve-before">
@@ -362,9 +371,8 @@
 <div class="eve-row"><span class="t">6:10</span><p>He has final say, but only from places they both liked</p></div>
 </div>
 </div>
-</details>
-<details class="more">
-<summary>Casey's evening, without and with Meatball</summary>
+</div>
+<div class="evepanel" id="eve-casey" hidden>
 <p class="body" style="max-width:760px">Open-ended questions make Casey freeze, so the same weeknight plays out over and over.</p>
 <div class="g2">
 <div class="eve eve-before">
@@ -380,7 +388,11 @@
 <div class="eve-row"><span class="t">6:35</span><p>They pick from places they both liked. Casey never had to come up with an answer</p></div>
 </div>
 </div>
-</details>
+</div>
+</div>
+<script>
+document.querySelectorAll('.evebtn').forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';document.querySelectorAll('.evebtn').forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}})});
+</script>
 <p class="files" style="margin:24px 0 0"><a href="files/empathy-maps.pdf" target="_blank" rel="noopener">Empathy maps ↗</a><a href="files/how-might-we.pdf" target="_blank" rel="noopener">POV + How Might We ↗</a><a href="files/journey-maps.pdf" target="_blank" rel="noopener">Journey maps ↗</a></p>
 </div>
 </section>
