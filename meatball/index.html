@@ -109,8 +109,11 @@
   .eve-row:last-child{border-bottom:none}
   .eve-row .t{flex-shrink:0;font-weight:900;font-size:14px;padding:4px 8px;background:var(--dark);color:#fff;border-radius:4px}
   .eve-row p{margin:0;font-weight:700;font-size:16px;line-height:1.5}
-  .speed .meta{margin:12px 0 0;display:inline-flex;flex-direction:column;gap:2px;background:var(--dark);color:#fff;padding:8px 12px;border-radius:6px}
-  .speed .meta span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+  .speed{display:flex;flex-direction:column}
+  .speed{--acc:var(--coral)}
+  .speed .meta{margin:16px 0 0;margin-top:auto;align-self:flex-start;display:inline-flex;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--acc) 16%,#fff);color:var(--dark);padding:8px 12px;border:2px solid var(--dark);border-left:6px solid var(--acc);border-radius:4px}
+  .speed .meta span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);opacity:.7}
+  .speed p:not(.meta){margin-bottom:16px}
   .speed .meta b{font-size:18px;font-weight:900}
   .nextsteps{margin:0;padding:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px}
   .nextsteps li{counter-increment:n;position:relative;background:#fff;border:2px solid var(--dark);padding:12px 16px 12px 56px}
@@ -371,12 +374,12 @@
 <p>Solo, zero setup. One suggestion at a time. After 3 rolls it switches to browse mode</p>
 <p class="meta"><span>Est. decision time</span><b>~10 seconds</b></p>
 </div>
-<div class="card pad speed" style="border-top-color:var(--mb-purple)">
+<div class="card pad speed" style="border-top-color:var(--mb-purple);--acc:var(--mb-purple)">
 <h3>Swipe Together</h3>
 <p>The main flow. Pass one phone around, or share a code so everyone swipes on their own device</p>
 <p class="meta"><span>Est. decision time</span><b>2–5 min, or no rush</b></p>
 </div>
-<div class="card pad speed" style="border-top-color:var(--teal)">
+<div class="card pad speed" style="border-top-color:var(--teal);--acc:var(--teal)">
 <h3>Just Browse</h3>
 <p>Set filters, scroll a list. For people who want to look, not play</p>
 <p class="meta"><span>Est. decision time</span><b>No clock</b></p>
