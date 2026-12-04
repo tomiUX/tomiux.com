@@ -123,6 +123,9 @@
   a.ql{color:inherit;text-decoration:none;border-bottom:1px dotted transparent}
   a.ql:hover,a.ql:focus-visible{border-bottom-color:currentColor}
   .appgrid{gap:28px}
+  .decisions .dcol{display:flex;flex-direction:column;gap:20px}
+  .g2.decisions{align-items:stretch;gap:32px}
+  .decisions .dcol:last-child>.card{flex:1}
   .appgrid.midgrid{grid-template-columns:repeat(4,1fr);max-width:none}
   @media (max-width:820px){.appgrid.midgrid{grid-template-columns:repeat(2,1fr)}}
   .shot.app{aspect-ratio:728/1636;object-fit:cover;object-position:top;border-radius:22px;border:6px solid var(--dark);box-shadow:6px 6px 0 var(--coral)}
@@ -404,7 +407,8 @@
 </div>
 
 <p style="margin:0 0 16px;font-weight:900;font-size:22px">Decisions I made on purpose</p>
-<div class="g2">
+<div class="g2 decisions">
+<div class="dcol">
 <div class="card">
 <img src="img/midfi-swipe.jpg" alt="Mid-fi swipe screens with a progress bar reading 0 of 14 restaurants reviewed" loading="lazy" style="width:100%;height:200px;object-fit:cover;object-position:top left;border-bottom:3px solid var(--dark)">
 <div class="pad">
@@ -413,16 +417,23 @@
 </div>
 </div>
 <div class="card pad">
+<h3>One person locks it in, from the overlap</h3>
+<p class="body" style="margin:0">Someone still has final say, but only from places the whole group already liked. The app can pick who, so nobody has to volunteer, and a spin wheel settles ties.</p>
+</div>
+</div>
+<div class="dcol">
+<div class="card pad">
 <h3>Feelin' lucky? stops at 3 rolls</h3>
 <p class="body" style="margin:0">Endless re-rolls turn a shortcut into another decision treadmill. After 3, it switches to browse mode so you can look around without the pressure.</p>
 </div>
 <div class="card pad">
-<h3>One person locks it in, from the overlap</h3>
-<p class="body" style="margin:0">Someone still has final say, but only from places the whole group already liked. The app can pick who, so nobody has to volunteer, and a spin wheel settles ties.</p>
-</div>
-<div class="card pad">
 <h3>No dark patterns</h3>
 <p class="body" style="margin:0">No fake urgency, no "5 people are looking now." It's dinner. It doesn't need pressure.</p>
+</div>
+<div class="card pad">
+<h3>"Most of you" counts too</h3>
+<p class="body" style="margin:0">Waiting for a unanimous yes can stall a group. Places 2 of 3 people liked show up under their own heading, so there's always a backup.</p>
+</div>
 </div>
 </div>
 
