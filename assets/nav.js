@@ -324,7 +324,7 @@
     '    <li><a href="https://tomiux.com/#extra-credit">Mini Audits</a></li>',
     '    <li><a href="https://tomiux.com/#about">About</a></li>',
     '    <li><a href="https://tomiux.com/#contact">Contact</a></li>',
-    '    <li><a href="https://tomiux.com/assets/Stacy-Tomasi-UX-Designer-Resume.pdf" class="nav-cv" target="_blank" rel="noopener" aria-label="Download CV (opens in new tab)">CV \u2197</a></li>',
+    '    <li><a href="https://tomiux.com/assets/Stacy-Tomasi-UX-Designer-Resume.pdf" class="nav-cv" target="_blank" rel="noopener" aria-label="View resume (opens in new tab)">Resume \u2197</a></li>',
     '  </ul>',
     '</div>'
   ].join('\n');
