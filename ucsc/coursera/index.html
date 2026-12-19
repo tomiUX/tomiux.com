@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coursera Cognitive Accessibility Audit // TomiUX · UCSC portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="../../assets/nav.js?v=20261205"></script>
+<style>
+  :root {
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+    --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 5rem;
+    --lavender-bg: #f0e8ff;
+    --lavender-mid: #c8a8f0;
+    --lavender-dark: #9b70d8;
+    --pink: #ff6eb4;
+    --hot-pink: #ff2d9b;
+    --baby-pink: #ffb3d9;
+    --teal: #3FBB9E;
+    --mint: #91EBD3;
+    --yellow: #ffe566;
+    --orange: #ff8c42;
+    --blue: #6bb8ff;
+    --baby-blue: #b3d9ff;
+    --purple: #A122C0;
+    --lime: #c8ff6b;
+    --red: #ff5252;
+    --white: #ffffff;
+    --offwhite: #fdf8ff;
+    --text: #1a0a3e;
+    --text-mid: #4a1878;
+    --text-light: #6a3090;
+    --pixel-dark: #0a0520;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--lavender-bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.10;
+    background-image:
+      radial-gradient(3px 3px at 12% 8%, var(--blue), transparent),
+      radial-gradient(2px 2px at 28% 22%, var(--teal), transparent),
+      radial-gradient(3px 3px at 45% 5%, var(--yellow), transparent),
+      radial-gradient(2px 2px at 62% 18%, var(--purple), transparent),
+      radial-gradient(3px 3px at 78% 10%, var(--orange), transparent),
+      radial-gradient(2px 2px at 92% 25%, var(--teal), transparent),
+      radial-gradient(3px 3px at 15% 45%, var(--yellow), transparent),
+      radial-gradient(2px 2px at 35% 60%, var(--pink), transparent),
+      radial-gradient(3px 3px at 55% 55%, var(--blue), transparent),
+      radial-gradient(2px 2px at 72% 48%, var(--lime), transparent),
+      radial-gradient(3px 3px at 88% 65%, var(--hot-pink), transparent),
+      radial-gradient(2px 2px at 8% 78%, var(--teal), transparent),
+      radial-gradient(3px 3px at 25% 88%, var(--purple), transparent),
+      radial-gradient(2px 2px at 48% 80%, var(--orange), transparent);
+    background-size: 300px 300px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body::before { animation: bgShimmer 8s ease-in-out infinite alternate; }
+  }
+  @keyframes bgShimmer { 0% { opacity: 0.06; } 100% { opacity: 0.16; } }
+
+  /* ===== FOCUS STYLES (WCAG 2.4.7) ===== */
+  :focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--pixel-dark);
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--pixel-dark);
+  }
+
+  .pixel-divider {
+    height: 12px;
+    background: repeating-linear-gradient(90deg,
+      #3FBB9E 0px, #3FBB9E 20px, #ff6eb4 20px, #ff6eb4 40px,
+      #A122C0 40px, #A122C0 60px, #ffe566 60px, #ffe566 80px,
+      #91EBD3 80px, #91EBD3 100px, #ff8c42 100px, #ff8c42 120px,
+      #3FBB9E 120px, #3FBB9E 140px);
+    border-top: 3px solid var(--pixel-dark);
+    border-bottom: 3px solid var(--pixel-dark);
+    position: relative; z-index: 1;
+  }
+
+  .section-bg-white { background: var(--white); position: relative; z-index: 1; }
+  .section-bg-soft {
+    background:
+      radial-gradient(ellipse at 0% 50%, rgba(107,184,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 100% 50%, rgba(63,187,158,0.15) 0%, transparent 60%),
+      var(--lavender-bg);
+    position: relative; z-index: 1;
+  }
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: var(--space-9) var(--space-6); position: relative; z-index: 1; }
+  .section-header { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-7); flex-wrap: wrap; }
+  .section-badge {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.75rem;
+    padding: var(--space-2) var(--space-3); background: var(--yellow);
+    border: 3px solid var(--pixel-dark); box-shadow: 3px 3px 0 var(--pixel-dark);
+    color: var(--pixel-dark); letter-spacing: 0.05em; white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    color: var(--purple); flex: 1; line-height: 1.1; letter-spacing: 0;
+  }
+  .section-title .accent  { color: var(--purple); }
+  .section-title .accent2 { color: var(--hot-pink); }
+  .section-title .accent3 { color: #37a48a; }
+
+  /* HERO */
+  .case-hero {
+    position: relative; z-index: 1;
+    background:
+      radial-gradient(ellipse at 0% 60%, rgba(107,184,255,0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 20%, rgba(161,34,192,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(63,187,158,0.15) 0%, transparent 50%),
+      var(--lavender-bg);
+    border-bottom: 4px solid var(--pixel-dark);
+    padding: var(--space-9) var(--space-6) var(--space-8);
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center;
+  }
+  @media (max-width: 768px) { .hero-inner { grid-template-columns: 1fr; gap: var(--space-6); } }
+
+  .hero-eyebrow {
+    display: inline-block; margin-bottom: var(--space-4);
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.73rem;
+    padding: var(--space-2) var(--space-3); background: var(--blue);
+    border: 3px solid var(--pixel-dark); box-shadow: 3px 3px 0 var(--pixel-dark);
+    color: var(--pixel-dark); letter-spacing: 0.08em;
+  }
+  .hero-title {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 0.95; margin-bottom: var(--space-4);
+  }
+  .hero-title .line1 {
+    display: block; color: #518bc1;
+    text-shadow: 4px 4px 0 rgba(107,184,255,0.2);
+  }
+  .hero-title .line2 {
+    display: block; color: var(--purple);
+    text-shadow: 4px 4px 0 rgba(161,34,192,0.25);
+  }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 700; color: var(--text-mid);
+    margin-bottom: var(--space-6); line-height: 1.6; max-width: 480px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: 0; }
+  .hero-tag {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem;
+    padding: var(--space-1) var(--space-3); border: 2px solid var(--pixel-dark);
+    background: var(--white); color: var(--text-mid);
+    letter-spacing: 0.03em; line-height: 1.6;
+  }
+
+  /* Back button */
+  .btn-back {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.85rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: var(--space-3) var(--space-5); border-radius: 8px; text-decoration: none;
+    background: var(--purple); color: white;
+    border: 3px solid var(--pixel-dark); box-shadow: 4px 4px 0 var(--pixel-dark);
+    transition: all 0.12s;
+  }
+  .btn-back:hover { background: var(--hot-pink); color: var(--pixel-dark); transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .btn-back:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+
+  /* Scorecard */
+  .hero-scorecard {
+    background: var(--white);
+    border: 4px solid var(--pixel-dark); box-shadow: 6px 6px 0 var(--pixel-dark);
+    border-radius: 4px; overflow: hidden;
+  }
+  .scorecard-header {
+    background: var(--purple); padding: var(--space-3) var(--space-4);
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.75rem;
+    color: var(--yellow); letter-spacing: 0.06em;
+  }
+  .scorecard-body { padding: var(--space-5) var(--space-4); }
+  .scorecard-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: var(--space-2) 0; border-bottom: 2px dashed var(--lavender-mid); gap: var(--space-4);
+  }
+  .scorecard-row:last-child { border-bottom: none; }
+  .scorecard-label { font-size: 0.8rem; font-weight: 700; color: var(--text-mid); }
+  .scorecard-val {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem;
+    color: var(--text); letter-spacing: 0.01em; text-align: right;
+  }
+
+  /* Framework cards */
+  .framework-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5);
+  }
+  .framework-card {
+    background: var(--white);
+    border: 3px solid var(--pixel-dark); box-shadow: 4px 4px 0 var(--pixel-dark);
+    border-radius: 4px; overflow: hidden;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .framework-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .framework-card-head {
+    padding: var(--space-2) var(--space-4);
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem;
+    color: var(--white); letter-spacing: 0.05em;
+  }
+  .fh-focus      { background: var(--purple); }
+  .fh-error      { background: var(--teal); color: var(--pixel-dark) !important; }
+  .fh-visual     { background: var(--blue); color: var(--pixel-dark) !important; }
+  .fh-understand { background: var(--orange); color: var(--pixel-dark) !important; }
+  .fh-find       { background: var(--hot-pink); color: var(--pixel-dark) !important; }
+  .fh-clarity    { background: var(--pixel-dark); }
+  .framework-card-body { padding: var(--space-4) var(--space-4) var(--space-4); }
+  .fw-def {
+    font-size: 0.88rem; font-style: italic; color: var(--text-mid);
+    line-height: 1.5; margin-bottom: var(--space-3);
+    border-left: 3px solid var(--lavender-mid); padding-left: var(--space-3);
+  }
+  .fw-findings { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+  .fw-item { display: flex; gap: var(--space-2); align-items: flex-start; }
+  .fw-pill {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.65rem;
+    padding: var(--space-1) var(--space-2); border: 2px solid var(--pixel-dark);
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    letter-spacing: 0.03em; border-radius: 3px;
+  }
+  .pill-strength { background: var(--mint); color: var(--pixel-dark); }
+  .pill-s3 { background: var(--yellow); color: var(--pixel-dark); }
+  .pill-s4 { background: #b42020; color: var(--white); }
+  .fw-item-text { font-size: 0.8rem; font-weight: 600; color: var(--text); line-height: 1.45; }
+
+  /* Terms band */
+  /* Terms section — light style matching site */
+  .terms-band {
+    background: radial-gradient(ellipse at 0% 50%, rgba(107,184,255,0.15) 0%, transparent 60%), radial-gradient(ellipse at 100% 50%, rgba(63,187,158,0.15) 0%, transparent 60%), var(--lavender-bg);
+    padding: var(--space-7) var(--space-6); position: relative; z-index: 1;
+  }
+  .terms-inner { max-width: 1100px; margin: 0 auto; }
+  .terms-label {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.75rem;
+    color: var(--purple); letter-spacing: 0.1em; margin-bottom: var(--space-5);
+  }
+  .terms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .term-card {
+    background: var(--white); border: 3px solid var(--pixel-dark);
+    box-shadow: 4px 4px 0 var(--pixel-dark);
+    border-radius: 4px; padding: var(--space-4) var(--space-4);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .term-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .term-name {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.4rem;
+    color: var(--purple); margin-bottom: var(--space-2); line-height: 1;
+  }
+  .term-def { font-size: 0.82rem; color: var(--text-mid); line-height: 1.55; font-weight: 600; }
+
+  /* Stat row */
+  .stat-row {
+    display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: center; margin-bottom: var(--space-7);
+  }
+  .stat-cell {
+    background: var(--white);
+    border: 3px solid var(--pixel-dark); box-shadow: 4px 4px 0 var(--pixel-dark);
+    padding: var(--space-4) var(--space-6); display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+    min-width: 160px; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 3rem;
+    color: var(--purple); line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.78rem;
+    color: var(--text-mid); letter-spacing: 0.06em; line-height: 1.8; text-align: center;
+  }
+
+  /* Platform panels */
+  .platform-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  @media (max-width: 700px) { .platform-split { grid-template-columns: 1fr; } }
+  .platform-panel {
+    border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark);
+    border-radius: 4px; overflow: hidden;
+  }
+  .platform-head {
+    padding: var(--space-3) var(--space-4); display: flex; gap: var(--space-3); align-items: center;
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.95rem;
+    color: var(--white); letter-spacing: 0.04em;
+  }
+  .ph-web { background: var(--purple); }
+  .ph-mobile { background: #008268; color: var(--white) !important; }
+  .platform-body { background: var(--white); padding: var(--space-4); }
+  .platform-finding {
+    display: flex; gap: var(--space-3); align-items: flex-start;
+    padding: var(--space-2) 0; border-bottom: 1.5px dashed var(--lavender-mid);
+  }
+  .platform-finding:last-child { border-bottom: none; }
+  .pf-badge {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.72rem;
+    padding: var(--space-1) var(--space-2); border: 2px solid var(--pixel-dark);
+    flex-shrink: 0; margin-top: 2px; letter-spacing: 0.04em;
+    border-radius: 3px; min-width: 2.4rem; text-align: center;
+  }
+  .pf-s1 { background: var(--mint); color: var(--pixel-dark); }
+  .pf-s3 { background: var(--yellow); color: var(--pixel-dark); }
+  .pf-s4 { background: #b42020; color: var(--white); }
+  .pf-text { font-size: 0.82rem; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .pf-title { font-weight: 800; color: var(--text-mid); }
+
+  /* Recs */
+  .recs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  .rec-card {
+    background: var(--white);
+    border: 3px solid var(--pixel-dark); box-shadow: 4px 4px 0 var(--pixel-dark);
+    border-radius: 4px; padding: var(--space-5) var(--space-4);
+    transition: transform 0.12s, box-shadow 0.12s;
+    display: flex; flex-direction: column; gap: var(--space-3);
+  }
+  .rec-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .rec-number {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.75rem;
+    color: var(--purple); letter-spacing: 0.06em;
+  }
+  .rec-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.25rem; color: var(--text); line-height: 1.1; }
+  .rec-body { font-size: 0.83rem; color: var(--text-mid); line-height: 1.6; font-weight: 700; }
+
+  /* Takeaway */
+  .takeaway {
+    background: var(--teal);
+    border: 4px solid var(--pixel-dark); box-shadow: 6px 6px 0 var(--pixel-dark);
+    border-radius: 4px; padding: var(--space-6) var(--space-6); margin-top: var(--space-7); position: relative;
+  }
+  .takeaway::before {
+    content: '"';
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 8rem; line-height: 1;
+    color: var(--pixel-dark); opacity: 0.12;
+    position: absolute; top: -1rem; left: 1.5rem;
+  }
+  .takeaway-text {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--pixel-dark); line-height: 1.45; margin-bottom: var(--space-4); position: relative;
+  }
+  .takeaway-attr {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem;
+    color: white; letter-spacing: 0.05em; position: relative;
+  }
+
+  /* Body copy */
+  .body-text {
+    font-size: 1rem; font-weight: 600; color: var(--text); line-height: 1.7;
+    margin-bottom: var(--space-4); max-width: 68ch;
+  }
+  .pull-quote {
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--purple); line-height: 1.3; margin-bottom: var(--space-4);
+  }
+  .sub-label {
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem;
+    color: var(--text-mid); letter-spacing: 0.08em; margin-bottom: var(--space-3);
+  }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items: start; }
+  @media (max-width: 700px) { .problem-grid { grid-template-columns: 1fr; gap: var(--space-6); } }
+  .insight-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+  .insight-list li {
+    font-size: 0.85rem; font-weight: 700; color: var(--text);
+    padding: var(--space-2) var(--space-3); background: var(--lavender-bg);
+    border-left: 4px solid var(--blue); border-bottom: 2px solid var(--lavender-mid);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--purple); border-top: 4px solid var(--pixel-dark);
+    padding: var(--space-6); display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: var(--space-4); position: relative; z-index: 1;
+  }
+  .footer-brand { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.72rem; color: var(--white); letter-spacing: 0.06em; line-height: 2; }
+  .footer-links { display: flex; gap: var(--space-4); }
+  .footer-links a { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8rem; color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; transition: color 0.12s; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-links a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 2px; color: var(--yellow); }
+  .footer-hits { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; color: var(--yellow); letter-spacing: 0.1em; cursor: pointer; }
+  .footer-hits[data-found='true'] { color: var(--white); }
+  .footer-hits:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    body::before { animation: none; opacity: 0.08; }
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(16px); }
+  @media (prefers-reduced-motion: no-preference) { .reveal { animation: up 0.6s ease forwards; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  @keyframes up { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+  /* trim + collapse */
+  details.more { margin-top: var(--space-2); }
+  details.more > summary { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer; list-style: none; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--pixel-dark); background: var(--yellow); border: 2px solid var(--pixel-dark); box-shadow: 2px 2px 0 var(--pixel-dark); border-radius: 6px; padding: var(--space-1) var(--space-3); }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after { content: '▾'; transition: transform 0.15s; }
+  details.more[open] > summary::after { transform: rotate(180deg); }
+  details.more > summary:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--pixel-dark); }
+  details.more > summary:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+  details.more[open] > summary { margin-bottom: var(--space-2); }
+  details.more.quiet > summary { background: none; border: none; box-shadow: none; padding: var(--space-1) 0; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; font-size: 0.8rem; }
+  details.more.quiet > summary:hover { transform: none; box-shadow: none; color: var(--hot-pink); }
+  .platform-body details.more { margin-top: var(--space-2); }
+  .rec-card details.more { margin-top: 0; }
+  .rec-card details.more[open] > summary { margin-bottom: var(--space-2); }
+  details.by-heuristic { margin-top: var(--space-6); }
+  details.by-heuristic[open] > summary { margin-bottom: var(--space-5); }
+</style>
+</head>
+<body>
+
+<!-- NAV injected by nav.js -->
+<main id="main-content">
+
+<!-- HERO -->
+<section class="case-hero" aria-label="Coursera cognitive accessibility audit">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow reveal">COGNITIVE AUDIT · 2026</span>
+      <h1 class="hero-title">
+        <span class="line1 reveal d1">Coursera</span>
+        <span class="line2 reveal d2">Cognitive Audit</span>
+      </h1>
+      <p class="hero-sub reveal d2">How much mental energy does a learner on Coursera spend before they learn anything? A heuristic evaluation of the web and iOS platforms through the lens of cognitive accessibility.</p>
+      <div class="hero-tags reveal d3">
+        <span class="hero-tag">W3C Cognitive Accessibility</span>
+        <span class="hero-tag">Cognitive Load</span>
+        <span class="hero-tag">Web + iOS</span>
+        <span class="hero-tag">March 2026</span>
+      </div>
+    </div>
+    <div class="hero-scorecard reveal d2">
+      <div class="scorecard-header">// AUDIT AT A GLANCE</div>
+      <div class="scorecard-body">
+        <div class="scorecard-row">
+          <span class="scorecard-label">Platform</span>
+          <span class="scorecard-val">Web + iOS App</span>
+        </div>
+        <div class="scorecard-row">
+          <span class="scorecard-label">Framework</span>
+          <span class="scorecard-val">W3C cognitive objectives (6)</span>
+        </div>
+        <div class="scorecard-row">
+          <span class="scorecard-label">Severity Scale</span>
+          <span class="scorecard-val">1 (None) → 4 (Critical)</span>
+        </div>
+        <div class="scorecard-row">
+          <span class="scorecard-label">Findings</span>
+          <span class="scorecard-val">12 (6 web · 6 mobile)</span>
+        </div>
+        <div class="scorecard-row">
+          <span class="scorecard-label">Highest Severity</span>
+          <span class="scorecard-val" style="color:var(--red);">Score 4 · 7 Issues</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- THE QUESTION -->
+<div class="section-bg-white">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">01 // THE QUESTION</span>
+      <h2 class="section-title">Every learner has a <span class="accent2">cognitive budget</span></h2>
+    </div>
+    <div class="problem-grid">
+      <div>
+        <p class="pull-quote">Cognitive accessibility isn't measured by what's there. It's measured by what isn't.</p>
+        <p class="body-text">Using 6 W3C cognitive accessibility design objectives as the evaluation lens (Focus, Error Prevention, Visual Comprehension, Understanding, Findability, and Clarity), I mapped each finding to a 1–4 severity scale, grounded in real, personal usage of the Google UX Design Certificate.</p>
+      </div>
+      <div>
+        <p class="sub-label">// WHY THESE 6 OBJECTIVES</p>
+        <ul class="insight-list">
+          <li>They represent the critical path of a learner from login to lesson</li>
+          <li>A seamless experience rarely generates data; friction causes abandonment that does</li>
+          <li>The 1–4 severity scale moves evaluation from subjective opinion to measurable barrier level</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- ORIGINAL TERMINOLOGY -->
+<div class="terms-band">
+  <div class="terms-inner">
+    <p class="terms-label">// KEY TERMS USED IN THIS AUDIT</p>
+    <div class="terms-grid">
+      <div class="term-card">
+        <p class="term-name">Cognitive Budget</p>
+        <p class="term-def">The finite mental energy a learner has available per session. Every unnecessary interaction withdraws from it before a single piece of material is consumed.</p>
+      </div>
+      <div class="term-card">
+        <p class="term-name">Search Tax</p>
+        <p class="term-def">The cognitive cost incurred when disorganized information architecture forces a user to hunt for something that should be immediately findable.</p>
+      </div>
+      <div class="term-card">
+        <p class="term-name">Interaction Tax</p>
+        <p class="term-def">Mandatory friction that must be "paid" before a user can access the thing they came to do. A 4-click goal-setting flow when returning after time away is a textbook Interaction Tax.</p>
+      </div>
+      <div class="term-card">
+        <p class="term-name">Memory Tax</p>
+        <p class="term-def">The load imposed when a user must memorize unlabeled icons or abstract symbols instead of recognizing them. Clear text labels under navigation icons eliminate it entirely.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- SEVERITY OVERVIEW -->
+<div class="section-bg-soft">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true" style="background:var(--teal);color:var(--pixel-dark);">02 // SEVERITY OVERVIEW</span>
+      <h2 class="section-title">Counting the <span class="accent">cost</span></h2>
+    </div>
+    <div class="stat-row">
+      <div class="stat-cell">
+        <span class="stat-num" style="color:#32977f;">12</span>
+        <span class="stat-label">SCORE 1<br/>NO CONCERN</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" style="color:#518bc1;">0</span>
+        <span class="stat-label">SCORE 2<br/>MINIMAL</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" style="color:#dd7939;">5</span>
+        <span class="stat-label">SCORE 3<br/>SIGNIFICANT</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num" style="color:var(--red);">7</span>
+        <span class="stat-label">SCORE 4<br/>CRITICAL</span>
+      </div>
+    </div>
+    <p class="body-text" style="text-align:center; margin: 0 auto;">Of the 12 issues across both platforms, 7 hit Score 4, total barriers requiring immediate attention to prevent learner abandonment. 6 are on mobile, 1 on web.</p>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- FINDINGS BY PLATFORM -->
+<div class="section-bg-white">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true" style="background:var(--purple);color:white;">03 // FINDINGS BY PLATFORM</span>
+      <h2 class="section-title">Web vs. <span class="accent3">Mobile</span></h2>
+    </div>
+    <div class="platform-split">
+
+      <div class="platform-panel">
+        <div class="platform-head ph-web"><span aria-hidden="true">🖥</span>&nbsp; WEBSITE</div>
+        <div class="platform-body">
+          <div class="platform-finding">
+            <span class="pf-badge pf-s3">S3</span>
+            <div class="pf-text"><span class="pf-title">Commitment Modal</span> Mandatory pop-up forces returning users through a "My Commitment" flow before re-entering a session in progress.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s3">S3</span>
+            <div class="pf-text"><span class="pf-title">Save Note</span> Lacks button border or high-contrast background. A primary feature that is functionally invisible due to poor visual affordance.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s3">S3</span>
+            <div class="pf-text"><span class="pf-title">Buried Portfolio Project</span> Hiding a key milestone inside a collapsed module breaks the user's mental map. A direct Search Tax.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s3">S3</span>
+            <div class="pf-text"><span class="pf-title">Non-Standard Theater Mode Icon</span> No universal meaning, no persistent tooltip. Its immersive functionality remains hidden from many users.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s3">S3</span>
+            <div class="pf-text"><span class="pf-title">Link Anxiety (Coach)</span> Unclear if clicking "Coach" navigates away from the current lesson. Creates hesitation and lost-progress fear.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Deceptive Styling: Titles</span> A title in the left pane looks like static branding but triggers a full page navigation. A visual-function lie.</div>
+          </div>
+          <details class="more quiet">
+            <summary>Strengths (7)</summary>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Theater Mode</span> Centers video, darkens background, syncs highlighted transcript. Removes peripheral distraction beautifully.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Pre-Assessment Prep</span> "Review Learning Objectives" and AI Coach access before graded challenges reduce anxiety and prime memory.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">White Space</span> Layout is clean and uncluttered, minimizing sensory overload for users reviewing completed work.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Granular Lesson Metadata</span> Every module shows title, delivery method, and time estimate. Lets users budget their cognitive energy proactively.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">"My Learning" Hub</span> Centralized landing page provides an orientation safety net.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Logo Nav</span> Predictable logo "Home" button provides a second orientation safety net.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Personalized Goal Reflection</span> "Your career goal is…" uses the user's own established context to orient and motivate immediately.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="platform-panel">
+        <div class="platform-head ph-mobile"><span aria-hidden="true">📱</span>&nbsp; iOS APP</div>
+        <div class="platform-body">
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Mandatory 4-Click Goal Flow</span> A forced commitment/goal-setting sequence when returning after time away. An Interaction Tax paid before any learning begins.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Progress Confusion</span> 76% in one view, 45% in another, with different branding from the web. Forces Mental Math and causes planning errors around deadlines.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Hidden Navigation</span> The top menu cuts off with no fading edge cue, hiding essential tabs behind an undiscoverable swipe gesture.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Certificate Dead-End</span> No native way to view a certificate. The "Share" icon forces a jump to an external browser, breaking user flow and mental model.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Lack of Hierarchical Context</span> Individual lesson views don't show where the current task fits in the larger structure. Reorientation after interruption is genuinely hard.</div>
+          </div>
+          <div class="platform-finding">
+            <span class="pf-badge pf-s4">S4</span>
+            <div class="pf-text"><span class="pf-title">Spontaneous Language Glitch</span> Content and buttons spontaneously switch to an unrelated language. Destroys system trust. Makes the app unusable for affected users.</div>
+          </div>
+          <details class="more quiet">
+            <summary>Strengths (5)</summary>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Labeled Bottom Nav</span> Learn, Explore, and Profile labels eliminate the Memory Tax. Users recognize words, not abstract symbols.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Confirmation Prompts</span> Standard "Are you sure?" dialogs prevent accidental quiz exits and data loss.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Explore Mode Vertical Scroll</span> A predictable scrolling feed for content discovery reduces spatial processing load.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Search FAB</span> Floating action button returns the user to their exact previous location after interruptions. Strong interruption resilience.</div>
+            </div>
+            <div class="platform-finding">
+              <span class="pf-badge pf-s1">S1</span>
+              <div class="pf-text"><span class="pf-title">Time Estimates</span> Duration labels ("10 min") allow users with executive function challenges to plan sessions against their available mental energy.</div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+    <details class="more quiet by-heuristic">
+      <summary>Same findings by objective</summary>
+      <div class="framework-grid">
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-focus">HELP USERS FOCUS</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Immersive features protect attention by removing peripheral UI noise. Unnecessary interruptions deplete the cognitive budget before learning begins.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">Theater Mode removes distractions, a cognitive accessibility best practice</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s3">WEB S3</span><span class="fw-item-text">Commitment Modal creates interaction fatigue for every returning user</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">4-Click Interaction Tax paid when returning after time away, before any session can begin</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-error">HELP USERS AVOID MISTAKES</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Visual affordances make interactive elements obvious. If "Save Note" looks like plain text, the system fails to guide users to the feature.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">Pre-Assessment Prep with AI Coach reduces testing anxiety and primes memory</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s3">WEB S3</span><span class="fw-item-text">Save Note is invisible with no button border or high-contrast background</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">Conflicting progress percentages across views force Mental Math and planning errors</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-visual">VISUAL COMPREHENSION</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Disorganized information architecture increases the Search Tax, the cognitive cost of hunting for something that should be immediately visible.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">Generous white space minimizes sensory overload when reviewing completed work</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s3">WEB S3</span><span class="fw-item-text">Portfolio Project buried inside a collapsed module breaks the user's mental map</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">Hidden nav bar with no fading-edge cue conceals essential tabs from many users</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-understand">UNDERSTANDING</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Non-standard icons without tooltips create a Cognitive Gap the user must bridge alone, spending budget before any learning can happen.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">Lesson metadata (title, type, time) lets users budget their cognitive energy proactively</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s3">WEB S3</span><span class="fw-item-text">Theater Mode icon has no universal meaning and its best feature stays hidden</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">Certificate Dead-End forces users to an external browser to view their own certificate</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-find">FINDABILITY</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Orientation safety nets ensure users navigating complex structures can always return to a known starting point after an interruption.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">"My Learning" Hub and logo navigation act as dual orientation safety nets</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s3">WEB S3</span><span class="fw-item-text">Link Anxiety causes users to hesitate clicking "Coach" for fear of losing progress</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">No hierarchical context. Lessons don't show where they sit in the larger structure</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="framework-card">
+          <div class="framework-card-head fh-clarity">CLARITY</div>
+          <div class="framework-card-body">
+            <p class="fw-def">Design elements should not contradict their function. A clickable title styled like static branding is an interface that lies to the user.</p>
+            <ul class="fw-findings">
+              <li class="fw-item"><span class="fw-pill pill-strength">WEB S1</span><span class="fw-item-text">Personalized goal reflection orients users with their own established context</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">WEB S4</span><span class="fw-item-text">Title styled as branding looks static but triggers a disorienting full-page navigation</span></li>
+              <li class="fw-item"><span class="fw-pill pill-s4">MOB S4</span><span class="fw-item-text">Spontaneous language glitch switches content language without warning</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- RECOMMENDATIONS -->
+<div class="section-bg-white">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true" style="background:var(--hot-pink);color:white;">04 // RECOMMENDATIONS</span>
+      <h2 class="section-title">Making the system <span class="accent2">invisible</span></h2>
+    </div>
+    <div class="recs-grid">
+      <div class="rec-card">
+        <p class="rec-number">REC 01</p>
+        <p class="rec-title">Sync the Data</p>
+        <details class="more quiet">
+          <summary>Why</summary>
+          <p class="rec-body">Align progress metrics and branding across web and mobile. A single source of truth eliminates the Mental Math users are currently forced to perform and the anxiety that comes with it.</p>
+        </details>
+      </div>
+      <div class="rec-card">
+        <p class="rec-number">REC 02</p>
+        <p class="rec-title">Add Visual Cues for Off-Screen Content</p>
+        <details class="more quiet">
+          <summary>Why</summary>
+          <p class="rec-body">Add a fading edge or partial tab visibility indicator to the mobile top nav. Right now users have no reason to know those tabs exist, let alone swipe for them.</p>
+        </details>
+      </div>
+      <div class="rec-card">
+        <p class="rec-number">REC 03</p>
+        <p class="rec-title">Fix the Affordances</p>
+        <details class="more quiet">
+          <summary>Why</summary>
+          <p class="rec-body">Give "Save Note" a proper button border. Add underlines to linked titles. Clear visual affordances eliminate the invisible web controls.</p>
+        </details>
+      </div>
+      <div class="rec-card">
+        <p class="rec-number">REC 04</p>
+        <p class="rec-title">Native Certificate View</p>
+        <details class="more quiet">
+          <summary>Why</summary>
+          <p class="rec-body">Replace the "Share" workaround with a dedicated "View Certificate" button that opens natively inside the app. Earning a credential is the primary reward and it shouldn't require a scavenger hunt.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p class="takeaway-text">The goal is to make the system invisible. When the interface disappears, the learner's full cognitive budget is available for the one thing they came to do: actually learn.</p>
+      <p class="takeaway-attr">Stacy Tomasi, Accessibility Audit, March 2026</p>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+</main>
+
+<footer>
+  <div class="footer-brand">© 2026 · STACY TOMASI · TOMIUX · ALL RIGHTS RESERVED</div>
+  <div class="footer-hits" role="button" tabindex="0" aria-label="Footer note"
+    onclick="this.setAttribute('data-found','true'); this.innerHTML='<span>✎ Yes, I proofread the footer too</span>'"
+    onkeydown="if(event.key==='Enter'||event.key===' '){this.setAttribute('data-found','true'); this.innerHTML='<span>✎ Yes, I proofread the footer too</span>'}">✎ Red pen approved</div>
+  <div class="footer-links">
+    <a href="mailto:hello@tomiux.com">Email</a>
+    <a href="https://www.linkedin.com/in/stacytomasi/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)">LinkedIn</a>
+    <a href="/ucsc/#interpretive">← UCSC portfolio</a>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var u='/ucsc/#interpretive';
+  var b=document.querySelector('#tomiux-nav .nav-back');
+  if(b){b.href=u;b.innerHTML='<span aria-hidden="true">\u2190</span> <span class="nb-long">Back to UCSC portfolio</span><span class="nb-short">Back</span>';}
+  var f=document.querySelector('.tomiux-back a');
+  if(f){f.href=u;f.textContent='\u2190 Back to UCSC portfolio';}
+});
+</script>
+</body>
+</html>

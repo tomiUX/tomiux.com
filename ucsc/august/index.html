@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>August Smart Lock // TomiUX · UCSC portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="../../assets/nav.js?v=20261205"></script>
+<style>
+  :root {
+    --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+    --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 5rem;
+    --lavender-bg: #f0e8ff;
+    --lavender-mid: #c8a8f0;
+    --lavender-dark: #9b70d8;
+    --pink: #ff6eb4;
+    --hot-pink: #ff2d9b;
+    --baby-pink: #ffb3d9;
+    --teal: #3FBB9E;
+    --mint: #91EBD3;
+    --yellow: #ffe566;
+    --orange: #ff8c42;
+    --blue: #6bb8ff;
+    --baby-blue: #b3d9ff;
+    --purple: #A122C0;
+    --lime: #c8ff6b;
+    --red: #ff5252;
+    --white: #ffffff;
+    --offwhite: #fdf8ff;
+    --text: #1a0a3e;
+    --text-mid: #4a1878;
+    --text-light: #6a3090;
+    --pixel-dark: #0a0520;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body { font-family: 'Nunito', sans-serif; background: var(--lavender-bg); color: var(--text); overflow-x: hidden; }
+
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.12;
+    background-image: radial-gradient(3px 3px at 12% 8%, var(--pink), transparent), radial-gradient(2px 2px at 28% 22%, var(--teal), transparent), radial-gradient(3px 3px at 45% 5%, var(--yellow), transparent), radial-gradient(2px 2px at 62% 18%, var(--purple), transparent), radial-gradient(3px 3px at 78% 10%, var(--orange), transparent), radial-gradient(2px 2px at 92% 25%, var(--teal), transparent), radial-gradient(3px 3px at 15% 45%, var(--yellow), transparent), radial-gradient(2px 2px at 35% 60%, var(--pink), transparent), radial-gradient(3px 3px at 55% 55%, var(--blue), transparent), radial-gradient(2px 2px at 72% 48%, var(--lime), transparent), radial-gradient(3px 3px at 88% 65%, var(--hot-pink), transparent), radial-gradient(2px 2px at 8% 78%, var(--teal), transparent), radial-gradient(3px 3px at 25% 88%, var(--purple), transparent), radial-gradient(2px 2px at 48% 80%, var(--orange), transparent), radial-gradient(3px 3px at 68% 92%, var(--pink), transparent), radial-gradient(2px 2px at 85% 82%, var(--yellow), transparent);
+    background-size: 300px 300px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) { body::before { animation: bgShimmer 8s ease-in-out infinite alternate; } }
+  @keyframes bgShimmer { 0% { opacity: 0.08; } 100% { opacity: 0.18; } }
+
+  /* PIXEL DIVIDER */
+  .pixel-divider { height: 12px; background: repeating-linear-gradient(90deg, #3FBB9E 0px, #3FBB9E 20px, #ff6eb4 20px, #ff6eb4 40px, #A122C0 40px, #A122C0 60px, #ffe566 60px, #ffe566 80px, #91EBD3 80px, #91EBD3 100px, #ff8c42 100px, #ff8c42 120px, #3FBB9E 120px, #3FBB9E 140px); border-top: 3px solid var(--pixel-dark); border-bottom: 3px solid var(--pixel-dark); position: relative; z-index: 1; }
+
+  /* SECTION WRAPPERS */
+  .section-bg-white { background: var(--white); position: relative; z-index: 1; }
+  .section-bg-soft { background: radial-gradient(ellipse at 0% 50%, rgba(255,179,217,0.2) 0%, transparent 60%), radial-gradient(ellipse at 100% 50%, rgba(78,205,196,0.2) 0%, transparent 60%), var(--lavender-bg); position: relative; z-index: 1; }
+  .section-wrap { max-width: 1100px; margin: 0 auto; padding: var(--space-9) var(--space-6); position: relative; z-index: 1; }
+  .section-header { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-7); flex-wrap: wrap; }
+  .section-badge { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.72rem; padding: var(--space-2) var(--space-3); background: var(--yellow); border: 3px solid var(--pixel-dark); box-shadow: 3px 3px 0 var(--pixel-dark); color: var(--pixel-dark); letter-spacing: 0.05em; white-space: nowrap; }
+  .section-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: var(--text); flex: 1; line-height: 1.05; letter-spacing: 0; }
+  .section-title .accent { color: var(--purple); }
+  .section-title .accent2 { color: var(--hot-pink); }
+
+  /* HERO */
+  .case-hero {
+    position: relative; z-index: 1;
+    background: radial-gradient(ellipse at 10% 40%, rgba(255,110,180,0.18) 0%, transparent 50%), radial-gradient(ellipse at 90% 20%, rgba(78,205,196,0.18) 0%, transparent 50%), radial-gradient(ellipse at 50% 90%, rgba(155,89,255,0.15) 0%, transparent 50%), var(--lavender-bg);
+    padding: var(--space-8) var(--space-6) var(--space-7); border-bottom: 4px solid var(--pixel-dark);
+  }
+  .case-hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; }
+  .case-eyebrow {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.08em;
+    color: var(--pixel-dark); background: var(--yellow);
+    border: 3px solid var(--pixel-dark); box-shadow: 3px 3px 0 var(--pixel-dark);
+    padding: var(--space-2) var(--space-3); margin-bottom: var(--space-4);
+  }
+  .case-title {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 4rem); line-height: 0.95; margin-bottom: var(--space-3); letter-spacing: 0;
+  }
+  .case-title .line1 { display: block; color: var(--purple); text-shadow: 4px 4px 0 rgba(161,34,192,0.2); }
+  .case-title .line2 { display: block; color: var(--teal); text-shadow: 4px 4px 0 rgba(63,187,158,0.2); }
+  .case-subtitle { font-size: 1rem; color: var(--text-mid); font-weight: 700; line-height: 1.6; margin-bottom: var(--space-5); }
+  .case-meta-pills { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-5); }
+  .pill { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; padding: var(--space-1) var(--space-3); border-radius: 4px; border: 2.5px solid var(--pixel-dark); box-shadow: 2px 2px 0 var(--pixel-dark); }
+  .pill-purple { background: var(--purple); color: white; }
+  .pill-teal { background: var(--teal); color: var(--pixel-dark); }
+  .pill-yellow { background: var(--yellow); color: var(--pixel-dark); }
+  .pill-pink { background: var(--hot-pink); color: white; }
+  .pill-orange { background: var(--orange); color: var(--pixel-dark); }
+
+  .hero-stat-card { background: var(--white); border: 3px solid var(--pixel-dark); box-shadow: 6px 6px 0 var(--pixel-dark); border-radius: 12px; overflow: hidden; max-width: 420px; }
+  .stat-card-header { background: var(--purple); padding: var(--space-3) var(--space-4); display: flex; justify-content: space-between; align-items: center; }
+  .stat-card-header span { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.08em; color: white; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .stat-cell { padding: var(--space-4) var(--space-4); border-right: 2px solid var(--lavender-mid); border-bottom: 2px solid var(--lavender-mid); text-align: center; }
+  .stat-cell:nth-child(2n) { border-right: none; }
+  .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-bottom: none; }
+  .stat-number { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.2rem; line-height: 1; margin-bottom: var(--space-1); }
+  .stat-label-sm { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--text-light); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .case-hero-inner { grid-template-columns: 1fr; gap: var(--space-6); }
+    .hero-stat-card { max-width: 100%; }
+  }
+  .btn { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; padding: var(--space-3) var(--space-5); border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); transition: all 0.12s; border: 3px solid var(--pixel-dark); box-shadow: 4px 4px 0 var(--pixel-dark); }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--pixel-dark); }
+  .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--pixel-dark); }
+  .btn-primary { background: #A122C0; color: white; }
+  .btn-primary:hover { background: var(--hot-pink); }
+  .btn-secondary { background: var(--white); color: var(--purple); }
+  .btn-secondary:hover { background: var(--lavender-mid); }
+
+  /* PROCESS CARDS */
+  .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); }
+  .process-card { background: var(--white); border-radius: 12px; border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark); overflow: hidden; transition: all 0.12s; }
+  .process-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--pixel-dark); }
+  .process-card-top { height: 10px; }
+  .p-pink { background: var(--pink); } .p-yellow { background: var(--yellow); }
+  .p-purple { background: var(--purple); } .p-teal { background: var(--teal); }
+  .process-card-body { padding: var(--space-4); }
+  .card-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.2rem; margin-bottom: var(--space-2); }
+  .c-pink { color: var(--pink); } .c-yellow { color: #8a5e00; }
+  .c-purple { color: var(--purple); } .c-teal { color: var(--teal); }
+  .card-badge { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; padding: var(--space-1) var(--space-2); border: 2px solid var(--pixel-dark); display: inline-block; margin-bottom: var(--space-3); }
+  .badge-pink { background: var(--baby-pink); color: var(--pixel-dark); } .badge-yellow { background: var(--yellow); color: var(--pixel-dark); }
+  .badge-purple { background: var(--lavender-mid); color: var(--pixel-dark); } .badge-teal { background: var(--mint); color: var(--pixel-dark); }
+  .card-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.9rem; color: var(--text); margin-bottom: var(--space-2); letter-spacing: 0; }
+  .card-body { font-size: 0.82rem; line-height: 1.6; color: var(--text-light); font-weight: 600; }
+
+  /* PROBLEM */
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7); align-items: start; }
+  .pull-quote { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--purple); border-left: 6px solid var(--teal); padding-left: var(--space-4); margin-bottom: var(--space-4); line-height: 1.4; letter-spacing: 0; }
+  .body-text { font-size: 0.9rem; line-height: 1.8; color: var(--text-mid); font-weight: 600; margin-bottom: var(--space-3); }
+  .sub-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--hot-pink); margin-bottom: var(--space-4); }
+  .insight-list { list-style: none; }
+  .insight-list li { font-size: 0.82rem; font-weight: 700; color: var(--text-mid); padding: var(--space-2) 0; border-bottom: 2px solid var(--mint); display: flex; gap: var(--space-3); align-items: flex-start; line-height: 1.5; }
+  .insight-list li::before { content: '\25B6'; color: var(--teal); flex-shrink: 0; font-size: 0.6rem; margin-top: 3px; }
+
+  /* USER CARDS */
+  .users-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: var(--space-4); }
+  .user-card { background: var(--white); border-radius: 12px; border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark); overflow: hidden; transition: all 0.12s; }
+  .user-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--pixel-dark); }
+  .user-card-header { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.08em; padding: var(--space-2) var(--space-3); color: var(--pixel-dark); border-bottom: 3px solid var(--pixel-dark); }
+  .uh-teal { background: var(--teal); } .uh-blue { background: var(--baby-blue); }
+  .uh-mint { background: var(--mint); } .uh-pink { background: var(--baby-pink); }
+  .uh-yellow { background: var(--yellow); } .uh-purple { background: var(--lavender-mid); }
+  .user-card-body { padding: var(--space-4); }
+  .user-icon { font-size: 1.75rem; display: block; margin-bottom: var(--space-2); }
+  .user-name { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.85rem; color: var(--text); margin-bottom: var(--space-1); letter-spacing: 0; }
+  .user-desc { font-size: 0.75rem; line-height: 1.6; color: var(--text-light); font-weight: 600; }
+
+  /* DESIGN DECISIONS */
+  .decisions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .decision-card { background: var(--white); border-radius: 12px; border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark); overflow: hidden; }
+  .decision-card::before { content: ''; display: block; height: 6px; background: repeating-linear-gradient(90deg, var(--pink) 0, var(--pink) 20%, var(--yellow) 20%, var(--yellow) 40%, var(--teal) 40%, var(--teal) 60%, var(--purple) 60%, var(--purple) 80%, var(--orange) 80%, var(--orange) 100%); }
+  .decision-card-body { padding: var(--space-4); }
+  .decision-principle { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--teal); margin-bottom: var(--space-2); }
+  .decision-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 0.9rem; color: var(--purple); margin-bottom: var(--space-2); letter-spacing: 0; }
+  .decision-body { font-size: 0.82rem; line-height: 1.6; color: var(--text-light); font-weight: 600; }
+
+  /* STAT ROW */
+  .stat-row-outer { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--white); border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark); border-radius: 12px; overflow: hidden; margin-bottom: var(--space-6); }
+  .stat-cell { padding: var(--space-6) var(--space-4); text-align: center; border-right: 3px solid var(--pixel-dark); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--purple); display: block; margin-bottom: var(--space-2); text-shadow: 3px 3px 0 rgba(161,34,192,0.25); }
+  .stat-label { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-light); line-height: 1.8; }
+
+  /* TAKEAWAY */
+  .takeaway { background: var(--yellow); border: 3px solid var(--pixel-dark); box-shadow: 5px 5px 0 var(--pixel-dark); border-radius: 12px; padding: var(--space-6); position: relative; }
+  .takeaway::before { content: '\2605'; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 2.5rem; position: absolute; top: -1rem; left: 1.5rem; color: var(--purple); text-shadow: 3px 3px 0 var(--pixel-dark); }
+  .takeaway-text { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(0.9rem, 1.8vw, 1.15rem); color: var(--pixel-dark); line-height: 1.5; margin-bottom: var(--space-3); letter-spacing: 0; }
+  .takeaway-attr { font-size: 0.78rem; font-weight: 700; color: rgba(10,5,32,0.6); }
+
+  /* FOOTER */
+  footer { background: var(--purple); border-top: 4px solid var(--pixel-dark); padding: var(--space-6); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); position: relative; z-index: 1; }
+  .footer-brand { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.7rem; color: var(--white); letter-spacing: 0.06em; line-height: 2; }
+  .footer-hits { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.72rem; color: var(--yellow); letter-spacing: 0.1em; cursor: pointer; padding: var(--space-2) var(--space-3); border: 2px solid var(--yellow); background: rgba(0,0,0,0.2); border-radius: 4px; transition: all 0.3s; }
+  .footer-hits:hover, .footer-hits:focus-visible { background: rgba(255,229,102,0.15); border-color: var(--white); color: var(--white); }
+  .footer-hits:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .footer-links { display: flex; gap: var(--space-4); }
+  .footer-links a { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.8rem; color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-links a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; color: var(--yellow); border-radius: 2px; }
+
+  @media (max-width: 700px) { .problem-grid { grid-template-columns: 1fr; } .process-grid { grid-template-columns: 1fr 1fr; } .users-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .process-grid, .users-grid, .decisions-grid { grid-template-columns: 1fr; } .stat-row-outer { grid-template-columns: 1fr; } .stat-cell { border-right: none; border-bottom: 3px solid var(--pixel-dark); } .stat-cell:last-child { border-bottom: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV injected by nav.js -->
+<main id="main-content">
+
+<!-- HERO -->
+<section class="case-hero" aria-label="August Smart Lock case study">
+  <div class="case-hero-inner">
+    <div>
+      <div class="case-eyebrow"><span aria-hidden="true">&#128274;</span> CASE STUDY &#183; END-TO-END</div>
+      <h1 class="case-title">
+        <span class="line1">August</span>
+        <span class="line2">Home</span>
+      </h1>
+      <p class="case-subtitle">Smart lock UX from research through high-fidelity prototype, designing an end-to-end experience for connected home security.</p>
+      <div class="case-meta-pills">
+        <span class="pill pill-purple">End-to-End Design</span>
+        <span class="pill pill-teal">Figma + Lovable</span>
+        <span class="pill pill-yellow">Spring 2026</span>
+      </div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="stat-card-header">
+        <span>PROJECT SCOPE</span>
+        <span aria-hidden="true">&#128274;</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-number" style="color:var(--purple);">E2E</div>
+          <div class="stat-label-sm">DESIGN<br/>SCOPE</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number" style="color:var(--teal);">IoT</div>
+          <div class="stat-label-sm">PRODUCT<br/>DOMAIN</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number" style="color:var(--orange);">UX</div>
+          <div class="stat-label-sm">DESIGNER<br/>ROLE</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number" style="color:var(--hot-pink);">Hi-Fi</div>
+          <div class="stat-label-sm">PROTOTYPE<br/>FIDELITY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- PROCESS -->
+<div class="section-bg-white" id="process">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">01 // PROCESS</span>
+      <h2 class="section-title">From sketch to <span class="accent">working product</span></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-card-top p-pink" aria-hidden="true"></div>
+        <div class="process-card-body">
+          <div class="card-num c-pink" aria-hidden="true">01</div>
+          <span class="card-badge badge-pink">LOW FIDELITY</span>
+          <p class="card-title">Paper Prototype</p>
+          <p class="card-body">Mapped core task flows (locking, unlocking, adding a guest, switching between devices) on paper. Ran usability tests to expose navigation problems before touching any digital tools.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-card-top p-yellow" aria-hidden="true"></div>
+        <div class="process-card-body">
+          <div class="card-num c-yellow" aria-hidden="true">02</div>
+          <span class="card-badge badge-yellow">PEER FEEDBACK</span>
+          <p class="card-title">Iteration</p>
+          <p class="card-body">Peer feedback flagged accidental unlocks (leading to swipe-and-hold), plus color-only status and missing confirmations. Restructured the guest access flow and redesigned how different access types are communicated.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-card-top p-purple" aria-hidden="true"></div>
+        <div class="process-card-body">
+          <div class="card-num c-purple" aria-hidden="true">03</div>
+          <span class="card-badge badge-purple">INTERACTIVE</span>
+          <p class="card-title">Figma Prototype</p>
+          <p class="card-body">Translated paper into a clickable Figma prototype applying Norman's principles (clear affordances, immediate feedback, natural mapping) to every element.</p>
+        </div>
+      </div>
+      <div class="process-card">
+        <div class="process-card-top p-teal" aria-hidden="true"></div>
+        <div class="process-card-body">
+          <div class="card-num c-teal" aria-hidden="true">04</div>
+          <span class="card-badge badge-teal">PRODUCTION</span>
+          <p class="card-title">Live App</p>
+          <p class="card-body">Built a fully functional prototype in Lovable with real conditional logic, role-based permissions, and a responsive mobile layout.</p>
+        </div>
+      </div>
+    </div>
+    <!-- PROTOTYPE EMBED -->
+    <div id="prototype-embed" style="margin-top: var(--space-6);">
+      <p class="sub-label" style="margin-bottom: var(--space-4);">// LIVE PROTOTYPE</p>
+      <div style="border: 3px solid var(--pixel-dark); box-shadow: 6px 6px 0 var(--pixel-dark); border-radius: 12px; overflow: hidden; background: var(--white); max-width: 420px; margin: 0 auto;">
+        <iframe
+          src="https://august-home.lovable.app"
+          width="100%"
+          height="900"
+          style="display: block; border: none;"
+          title="August Home app: live interactive prototype"
+          loading="lazy"
+          allow="fullscreen"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- PROBLEM -->
+<div class="section-bg-soft">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">02 // THE PROBLEM</span>
+      <h2 class="section-title">One lock, <span class="accent2">many kinds of trust</span></h2>
+    </div>
+    <div class="problem-grid">
+      <div>
+        <p class="pull-quote">August Home works great for one owner. Real life hands out a lot more keys.</p>
+        <p class="body-text">The existing August app is built around a single homeowner. But real usage is messier: a house cleaner on Tuesdays, a dog walker at noon, an Airbnb guest at 3pm, family members, and a neighbor with emergency access. Each relationship carries a different level of trust.</p>
+        <p class="body-text">This project explored how August's permission and access model could be redesigned to handle all of them intuitively, without requiring the owner to think like a system admin.</p>
+      </div>
+      <div>
+        <p class="sub-label">// RESEARCH INSIGHTS</p>
+        <ul class="insight-list">
+          <li>Users pogo-sticked between locks just to check each one's status</li>
+          <li>Paper testing showed "add guest" was buried, so it became a primary action in the redesign</li>
+          <li>Guest setup felt "absurdly complex" in the existing app</li>
+          <li>Multi-step permission setup spiked cognitive load, so I introduced progressive disclosure</li>
+          <li>Lock/unlock feedback needed to be immediate and unambiguous across all permission levels</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- USERS -->
+<div class="section-bg-white">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">03 // WHO USES IT</span>
+      <h2 class="section-title">One app, <span class="accent">six user types</span></h2>
+    </div>
+    <div class="users-grid">
+      <div class="user-card">
+        <div class="user-card-header uh-teal">ADMIN</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">🏠</span><p class="user-name">Homeowner</p><p class="user-desc">Full admin access. Manages all locks, users, schedules, and permissions from one dashboard.</p></div>
+      </div>
+      <div class="user-card">
+        <div class="user-card-header uh-blue">TRUSTED ACCESS</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">👨‍👩‍👧</span><p class="user-name">Family Member</p><p class="user-desc">Permanent trusted access. May manage guest schedules depending on what the owner allows.</p></div>
+      </div>
+      <div class="user-card">
+        <div class="user-card-header uh-mint">RECURRING GUEST</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">🧹</span><p class="user-name">House Cleaner</p><p class="user-desc">Recurring weekly access. Time-restricted. Cannot add others or view entry history.</p></div>
+      </div>
+      <div class="user-card">
+        <div class="user-card-header uh-mint">RECURRING GUEST</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">🐕</span><p class="user-name">Dog Walker</p><p class="user-desc">Daily time-window access. Owner is notified on every entry and exit.</p></div>
+      </div>
+      <div class="user-card">
+        <div class="user-card-header uh-pink">TEMP GUEST</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">🏨</span><p class="user-name">Airbnb Guest</p><p class="user-desc">Date-range access that expires automatically. No extension without owner approval.</p></div>
+      </div>
+      <div class="user-card">
+        <div class="user-card-header uh-yellow">EMERGENCY</div>
+        <div class="user-card-body"><span class="user-icon" aria-hidden="true">🔑</span><p class="user-name">Neighbor</p><p class="user-desc">Emergency-only access. Requires owner confirmation before the lock responds.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- DESIGN DECISIONS -->
+<div class="section-bg-soft" id="design-decisions">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">04 // DESIGN DECISIONS</span>
+      <h2 class="section-title">Principles, <span class="accent">applied</span></h2>
+    </div>
+    <div class="decisions-grid">
+      <div class="decision-card">
+        <div class="decision-card-body">
+          <p class="decision-principle">NORMAN · AFFORDANCES</p>
+          <p class="decision-title">Lock state is unmissable</p>
+          <p class="decision-body">The lock/unlock status uses color, a text label, and an icon together, never color alone. Any user at any permission level instantly knows the state of every lock they can access.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="decision-card-body">
+          <p class="decision-principle">COGNITIVE DESIGN · PROGRESSIVE DISCLOSURE</p>
+          <p class="decision-title">Who → When → Where</p>
+          <p class="decision-body">Adding a guest follows a strict order. You choose who before you configure timing before you select which locks. This reduces cognitive load and prevents accidental over-permissioning.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="decision-card-body">
+          <p class="decision-principle">NIELSEN · RECOGNITION OVER RECALL</p>
+          <p class="decision-title">Roles are pre-defined</p>
+          <p class="decision-body">Instead of building permissions from scratch, owners pick from named templates: Cleaner, Walker, Guest. Each has visible, adjustable defaults, not a blank slate to memorize.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="decision-card-body">
+          <p class="decision-principle">NORMAN · FEEDBACK</p>
+          <p class="decision-title">Every action confirms itself</p>
+          <p class="decision-body">Locking, inviting, revoking: every action produces immediate inline confirmation. The invite button stays disabled until all required fields are complete, preventing empty submissions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+<!-- OUTCOMES -->
+<div class="section-bg-white">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-badge" aria-hidden="true">05 // OUTCOMES</span>
+      <h2 class="section-title">What got <span class="accent">built</span></h2>
+    </div>
+    <div class="stat-row-outer">
+      <div class="stat-cell"><span class="stat-num">4</span><span class="stat-label">PROTOTYPE<br/>STAGES</span></div>
+      <div class="stat-cell"><span class="stat-num">6</span><span class="stat-label">USER<br/>TYPES</span></div>
+      <div class="stat-cell"><span class="stat-num">100%</span><span class="stat-label">SCORE · ALL<br/>ASSIGNMENTS</span></div>
+    </div>
+
+    <div class="takeaway" style="background: var(--mint); margin-bottom: var(--space-4);">
+      <p class="takeaway-text">"This is an outstanding submission and the strongest prototype in the class... You are clearly designing at a systems level."</p>
+      <p class="takeaway-attr">Instructor Feedback · Kent State University · Spring 2026</p>
+    </div>
+
+    <p class="sub-label" style="margin-top: var(--space-6); margin-bottom: var(--space-4);">// WHAT I TOOK AWAY</p>
+    <p class="body-text">August's live prototype was built in Lovable, an AI build tool. It turned the design into a working, role-based app fast, and what it produced is genuinely impressive. What it did not do was decide. The permission logic, the hierarchy, the flow, those calls were made before the tool ever ran.</p>
+
+    <div class="takeaway">
+      <p class="takeaway-text">AI is the fastest builder I have worked with, and I use it for exactly that. It doesn't decide where the design goes. I still drive the car.</p>
+      <p class="takeaway-attr">Stacy Tomasi</p>
+    </div>
+  </div>
+</div>
+
+<div class="pixel-divider" aria-hidden="true"></div>
+
+</main>
+
+<footer>
+  <div class="footer-brand">© 2026 · STACY TOMASI · TOMIUX · ALL RIGHTS RESERVED</div>
+  <div class="footer-hits" tabindex="0" role="button" aria-label="Footer note" id="footer-note">✎ Red pen approved</div>
+  <div class="footer-links">
+    <a href="mailto:hello@tomiux.com">Email</a>
+    <a href="https://www.linkedin.com/in/stacytomasi/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)">LinkedIn</a>
+    <a href="/ucsc/#technical">← UCSC portfolio</a>
+  </div>
+</footer>
+
+<script>
+  const egg = document.getElementById('footer-note');
+  function activateEgg() { egg.setAttribute('data-found','true'); egg.innerHTML='<span>✎ Yes, I proofread the footer too</span>'; egg.setAttribute('aria-label','You found the footer note'); }
+  egg.addEventListener('click', activateEgg);
+  egg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateEgg(); } });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var u='/ucsc/#technical';
+  var b=document.querySelector('#tomiux-nav .nav-back');
+  if(b){b.href=u;b.innerHTML='<span aria-hidden="true">\u2190</span> <span class="nb-long">Back to UCSC portfolio</span><span class="nb-short">Back</span>';}
+  var f=document.querySelector('.tomiux-back a');
+  if(f){f.href=u;f.textContent='\u2190 Back to UCSC portfolio';}
+});
+</script>
+</body>
+</html>

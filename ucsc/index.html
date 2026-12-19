@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UCSC Computational Media PhD Portfolio // TomiUX</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Application portfolio for the UC Santa Cruz Computational Media PhD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="../assets/nav.js?v=20261205"></script>
+<style>
+  :root{--lav:#f0e8ff;--lav-mid:#c8a8f0;--purple:#A122C0;--teal:#3FBB9E;--mint:#91EBD3;--pink:#ff6eb4;--yellow:#ffe566;--dark:#0a0520;--text:#1a0a3e;--text-mid:#4a1878}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Nunito',sans-serif;background:var(--lav);color:var(--text)}
+  a{color:var(--text-mid)}a:hover{color:var(--purple)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--dark)}
+  .wrap{max-width:1100px;margin:0 auto}
+  section{padding:72px 32px;border-bottom:3px solid var(--dark)}
+  .white{background:#fff}
+  .eyebrow{margin:0 0 12px;font-weight:900;font-size:13px;letter-spacing:.08em;color:var(--purple)}
+  h1{margin:0 0 20px;font-weight:900;font-size:clamp(44px,7vw,64px);line-height:.95;color:var(--purple)}
+  h2{margin:0 0 16px;font-weight:900;font-size:clamp(30px,5vw,42px);line-height:1.05}
+  h3{margin:0 0 8px;font-weight:900;font-size:21px;line-height:1.25}
+  .lede{margin:0 0 32px;font-size:18px;font-weight:700;line-height:1.6;color:var(--text-mid);max-width:760px}
+  .body{margin:0 0 14px;font-size:16px;font-weight:600;line-height:1.65}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){.g2,.g3{grid-template-columns:1fr}section{padding:52px 20px}}
+  .card{background:#fff;border:3px solid var(--dark);box-shadow:4px 4px 0 var(--dark);padding:22px;display:flex;flex-direction:column}
+  .card .body{flex:1}
+  .feature{border-width:4px;box-shadow:6px 6px 0 var(--purple)}
+  .badge{align-self:flex-start;margin:0 0 12px;font-weight:900;font-size:12px;letter-spacing:.08em;padding:5px 10px;background:var(--yellow);border:2px solid var(--dark)}
+  .meta{margin:0 0 12px;font-size:14px;font-weight:800;color:var(--text-mid)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .btn{display:inline-block;font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding:10px 16px;border-radius:8px;text-decoration:none;background:var(--purple);color:#fff;border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark)}
+  .btn:hover{color:var(--dark);background:var(--pink)}
+  .btn.alt{background:#fff;color:var(--dark)}
+  .btn.alt:hover{background:var(--mint)}
+  .btn.todo{background:#fff;color:var(--text-mid);border-style:dashed;box-shadow:none}
+  .sr{position:absolute;left:-999px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:2px dashed var(--lav-mid)}
+  .row:last-child{border-bottom:none}
+  .row span{font-weight:700;font-size:15px;color:var(--text-mid)}
+  .row strong{font-weight:900;font-size:15px;text-align:right}
+  .jump{background:#fff;border-bottom:3px solid var(--dark);padding:14px 32px}
+  .jump .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:800;font-size:15px}
+  .note{background:var(--dark);color:#fff;border:3px solid var(--dark);padding:18px 22px;font-size:16px;font-weight:700;line-height:1.6;box-shadow:4px 4px 0 var(--purple)}
+  .note b{color:var(--yellow)}
+  blockquote{margin:12px 0 14px;padding:12px 16px;border-left:5px solid var(--teal);background:var(--lav);font-size:15px;font-weight:700;line-height:1.55}
+  blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px;font-weight:800;color:var(--text-mid)}
+  footer{background:var(--purple);border-top:4px solid var(--dark);padding:24px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer span,footer a{font-weight:900;font-size:13px;color:#fff;letter-spacing:.06em;text-decoration:none}
+.ba{margin-top:1.5rem}
+.ba-strip{display:grid;gap:.75rem;margin:.75rem 0}
+.ba-strip img{width:100%;height:auto;display:block;border:2px solid currentColor;border-radius:8px;background:#fff}
+.ba-note{font-size:.85rem;opacity:.8;margin-bottom:1rem}
+.pdfv{border:3px solid var(--dark);padding:0;width:min(960px,94vw);height:min(92vh,1100px);max-width:none;max-height:none;box-shadow:6px 6px 0 var(--purple);background:#fff}
+.pdfv::backdrop{background:rgba(10,5,32,.6)}
+.pdfv-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--dark);color:#fff;font-weight:800;font-size:15px}
+.pdfv-bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfv-bar a{color:var(--yellow);font-size:13px;white-space:nowrap}
+.pdfv-close{background:var(--yellow);color:var(--dark);border:2px solid #fff;border-radius:6px;font-weight:900;font-size:15px;padding:4px 12px;cursor:pointer}
+.pdfv-close:focus-visible,.pdfv-bar a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.pdfv iframe{display:block;width:100%;height:calc(100% - 52px);border:0}
+@media (max-width:600px){.pdfv{width:100vw;height:100dvh;border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<!-- NAV injected by nav.js -->
+<main id="main-content">
+
+<section>
+<div class="wrap g2">
+<div>
+<p style="display:inline-block;margin:0 0 20px;font-weight:900;font-size:13px;letter-spacing:.08em;padding:6px 12px;background:var(--yellow);border:3px solid var(--dark);box-shadow:3px 3px 0 var(--dark)">UC SANTA CRUZ · COMPUTATIONAL MEDIA PhD · FALL 2027</p>
+<h1>Stacy Tomasi</h1>
+<p style="margin:0 0 24px;font-size:19px;font-weight:700;line-height:1.6;color:var(--text-mid);max-width:520px">I study how self-directed play can make unspoken social rules visible, so neurodivergent adults can practice everyday and high-stakes moments on their own terms.</p>
+<div class="note"><b>How to use this page:</b> it was made for this application. Interpretive work is my main focus, so it comes first, followed by technical and creative work. Every link opens without a login.</div>
+</div>
+<div class="card feature" style="padding:0">
+<p style="margin:0;background:var(--purple);color:var(--yellow);padding:12px 20px;font-weight:900;font-size:14px;letter-spacing:.06em">AT A GLANCE</p>
+<div style="padding:10px 20px 14px">
+<div class="row"><span>Focus</span><strong>Human-computer interaction · serious games · user research</strong></div>
+<div class="row"><span>Population</span><strong>Autistic and ADHD adults, diagnosed or not</strong></div>
+<div class="row"><span>Now</span><strong>M.S. User Experience, Kent State (May 2027)</strong></div>
+<div class="row"><span>Before</span><strong>B.S. General Psychology</strong></div>
+<div class="row"><span>Methods</span><strong>Usability testing · cognitive walkthroughs · accessibility audits · statistics</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<nav class="jump" aria-label="Jump to section">
+<div class="wrap"><a href="#documents">01 Application documents</a><a href="#interpretive">02 Interpretive</a><a href="#technical">03 Technical</a><a href="#creative">04 Creative</a></div>
+</nav>
+
+<section id="documents" class="white">
+<div class="wrap">
+<p class="eyebrow">01 // APPLICATION DOCUMENTS</p>
+<h2>Statement, history, and CV</h2>
+<p class="lede">The same documents submitted with my application, gathered here so the portfolio can be read on its own.</p>
+<div class="g3">
+<div class="card">
+<h3>Statement of Purpose</h3>
+<p class="body">My research question, the gap it fills, and why Computational Media is the right home for it.</p>
+<div class="links"><a class="btn todo" href="#TODO-sop">PDF link to add</a></div>
+</div>
+<div class="card">
+<h3>Personal History</h3>
+<p class="body">The lived experience behind the research, and the path that led me here.</p>
+<div class="links"><a class="btn todo" href="#TODO-history">PDF link to add</a></div>
+</div>
+<div class="card">
+<h3>Curriculum Vitae</h3>
+<p class="body">Education, research and design work, and professional experience.</p>
+<div class="links"><a class="btn" href="https://drive.google.com/file/d/1GEAt7DJ1PNSI4ykhW0Zwy0vHGkHJ5PX_/view" data-title="Stacy Tomasi CV">Open CV (PDF)<span class="sr"> (opens a viewer)</span></a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="interpretive">
+<div class="wrap">
+<p class="eyebrow">02 // INTERPRETIVE · MAIN FOCUS</p>
+<h2>Writing samples</h2>
+<p class="lede">Three pieces that show the research and writing I plan to build on: running a study, questioning a claim, and finding where a design breaks.</p>
+<div class="g3">
+<div class="card feature">
+<p class="badge">MAIN WRITING SAMPLE</p>
+<h3>Facial Recognition: Research Report</h3>
+<p class="meta">Research Methods in Psychology · 2025</p>
+<p class="body">A full study of facial recognition, a core social cue: literature review, hypothesis, a 2×2 mixed design on archival data (n = 98), t-tests and ANOVA, and discussion. The hypothesis wasn't supported, and the paper reports that plainly.</p>
+<div class="links"><a class="btn todo" href="#TODO-facial">PDF link to add</a></div>
+</div>
+<div class="card">
+<h3>The Myth of Brain Training</h3>
+<p class="meta">Brain, Body, and Behavior · 2025</p>
+<p class="body">A critical look at brain-training claims. Gains on a trained task rarely carry into real life, which is why my research measures transfer instead of assuming it.</p>
+<div class="links"><a class="btn" href="https://drive.google.com/file/d/1niNkqwPmx48RgTUGNRIBkBzeXQQyFuSc/view" data-title="The Myth of Brain Training">Read the paper (PDF)<span class="sr"> (opens a viewer)</span></a></div>
+</div>
+<div class="card">
+<h3>Coursera Cognitive Accessibility Audit</h3>
+<p class="meta">Accessibility and Universal Design · Kent State</p>
+<p class="body">An audit of cognitive load and accessibility on a real learning platform, using cognitive walkthroughs to find where the design asks too much of users.</p>
+<div class="links"><a class="btn" href="/ucsc/coursera/">Read the audit</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="technical" class="white">
+<div class="wrap">
+<p class="eyebrow">03 // TECHNICAL</p>
+<h2>Systems I've built</h2>
+<p class="lede">I design in Figma and build working prototypes with AI coding tools. The tools speed up building. The design and research decisions are mine.</p>
+<div class="g3">
+<div class="card feature">
+<p class="badge">IN TESTING</p>
+<h3>Meatball</h3>
+<p class="meta">Independent graduate project · solo</p>
+<p class="body">A swipe-to-match app that takes the pressure out of "where do you want to eat?" Each person chooses privately, and the game handles the final call. Shaped by a 111-person survey and now in unmoderated usability testing.</p>
+<div class="links"><a class="btn" href="https://trymeatball.lovable.app/" target="_blank" rel="noopener">Try it<span class="sr"> (opens in new tab)</span></a><a class="btn alt" href="/ucsc/meatball/">Case study</a></div>
+</div>
+<div class="card">
+<h3>August Smart Lock</h3>
+<p class="meta">Interaction Design · Kent State · solo</p>
+<p class="body">A redesign of the existing August app. I designed improvements for managing smart locks and guest access across rental units, then refined them with feedback from classmates' reviews.</p>
+<blockquote>"This is exactly what it looks like to use AI as a design partner while still driving the outcome through strong design judgment."<cite>Andy Vitale, instructor</cite></blockquote>
+<p class="body" style="flex:0">My iteration paper explains which peer feedback I acted on, and why I kept one suggestion out to protect a blind usability test.</p>
+<div class="links"><a class="btn" href="https://august-home.lovable.app" target="_blank" rel="noopener">Try it<span class="sr"> (opens in new tab)</span></a><a class="btn alt" href="/ucsc/august/">Case study</a><a class="btn alt" href="https://drive.google.com/file/d/1aMVkzsodpTJT4bKC-PYtsl40pV5djDmI/view" data-title="August: Paper Prototyping Iteration">Iteration paper<span class="sr"> (PDF, opens a viewer)</span></a><a class="btn alt" href="https://drive.google.com/file/d/1Yivmz8vbynJQIoB_rZJgnKehLeNIfNvM/view" data-title="August Prototype Deck">Prototype deck<span class="sr"> (PDF, opens a viewer)</span></a></div>
+</div>
+<div class="card">
+<h3>tomiux.com</h3>
+<p class="meta">Portfolio site</p>
+<p class="body">This site, designed by me and built with AI coding tools, with a focus on accessibility and mobile layouts.</p>
+<div class="links"><a class="btn alt" href="/">Visit the site</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="creative">
+<div class="wrap">
+<p class="eyebrow">04 // CREATIVE</p>
+<h2>Design work</h2>
+<p class="lede">Visual and interaction design from the projects above, from early wireframes to finished flows.</p>
+<div class="g2">
+<div class="card">
+<h3>Meatball design</h3>
+<p class="body">Playful, low-pressure screens built for occasional use: no tooltips, so the design has to explain itself, and swipe gestures paired with tap buttons in thumb reach.</p>
+<div class="links"><a class="btn alt" href="/ucsc/meatball/">See the design</a></div>
+</div>
+<div class="card">
+<h3>August Smart Lock design</h3>
+<p class="body">Swipe-and-hold controls, confirmation states, and a conversational guest-access flow designed for real-world situations.</p>
+<div class="links"><a class="btn alt" href="/ucsc/august/">See the design</a></div>
+</div>
+</div>
+<div class="card ba">
+<h3>August: before and after</h3>
+<p class="meta">BEFORE // the original app's guest-access flow</p>
+<div class="ba-strip">
+<a href="img/august-before-1.jpg" target="_blank" rel="noopener"><img src="img/august-before-1.jpg" alt="Original August app, step 1 of guest access: opening the guest list and choosing how to invite." loading="lazy"></a>
+<a href="img/august-before-2.jpg" target="_blank" rel="noopener"><img src="img/august-before-2.jpg" alt="Original August app, step 2: setting the guest's access level and schedule across several screens." loading="lazy"></a>
+<a href="img/august-before-3.jpg" target="_blank" rel="noopener"><img src="img/august-before-3.jpg" alt="Original August app, step 3: picking times and dates, then sending the invite." loading="lazy"></a>
+</div>
+<p class="ba-note">Screenshots from my own August account. Names, faces, phone number and house photos are blurred for privacy. Select an image to enlarge it.</p>
+<p class="meta">AFTER // my redesign, live</p>
+<p class="body" style="flex:0">The same task in one guided flow: choose who, then when, then which locks.</p>
+<div class="links"><a class="btn" href="https://august-home.lovable.app" target="_blank" rel="noopener">Try the redesign<span class="sr"> (opens in new tab)</span></a></div>
+</div>
+</div>
+</section>
+
+</main>
+<footer><span>STACY TOMASI · UCSC COMPUTATIONAL MEDIA PhD APPLICATION</span><a href="/">TOMIUX.COM</a></footer>
+<dialog class="pdfv" id="pdfv" aria-labelledby="pdfv-title">
+<div class="pdfv-bar"><span id="pdfv-title">Document</span><a id="pdfv-new" href="#" target="_blank" rel="noopener">Open in new tab<span class="sr"> (opens in new tab)</span></a><button type="button" class="pdfv-close" id="pdfv-close">✕<span class="sr"> Close</span></button></div>
+<iframe id="pdfv-frame" title="Document viewer" src="about:blank"></iframe>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('pdfv'); if(!d||!d.showModal) return;
+  var f=document.getElementById('pdfv-frame'), t=document.getElementById('pdfv-title'), n=document.getElementById('pdfv-new'), last=null;
+  document.querySelectorAll('a[href^="https://drive.google.com/file/d/"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var m=a.href.match(/\/file\/d\/([^/]+)/); if(!m) return;
+      e.preventDefault(); last=a;
+      var label=a.getAttribute('data-title')||a.textContent.replace(/\(.*$/,'').trim();
+      t.textContent=label; f.title=label; n.href=a.href;
+      f.src='https://drive.google.com/file/d/'+m[1]+'/preview';
+      d.showModal(); document.getElementById('pdfv-close').focus();
+    });
+  });
+  function shut(){ d.close(); }
+  document.getElementById('pdfv-close').addEventListener('click',shut);
+  d.addEventListener('click',function(e){ if(e.target===d) shut(); });
+  d.addEventListener('close',function(){ f.src='about:blank'; if(last) last.focus(); });
+})();
+</script>
+</body>
+</html>
