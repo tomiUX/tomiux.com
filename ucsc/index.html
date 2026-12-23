@@ -61,6 +61,8 @@
   footer{background:var(--purple);border-top:4px solid var(--dark);padding:24px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   footer span,footer a{font-weight:900;font-size:13px;color:#fff;letter-spacing:.06em;text-decoration:none}
 .ba{margin-top:1.5rem}
+.pts{margin:0 0 16px;padding-left:20px;flex:1}.pts li{margin:0 0 6px;font-weight:600;line-height:1.5}.pts b{color:var(--purple);font-weight:900}
+.mb-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}.mb-shots img{width:100%;max-width:200px;height:auto;display:block;margin:0 auto;border:2px solid var(--dark);border-radius:18px}
 .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 0 16px;align-items:start}
 @media(max-width:760px){.ba-grid{grid-template-columns:1fr}}
 .ba-cap{margin:0 0 12px;font-weight:700;font-size:15px;line-height:1.5}
@@ -177,22 +179,22 @@
 <p class="badge">IN TESTING</p>
 <h3>Meatball</h3>
 <p class="meta">Independent graduate project · solo</p>
-<p class="body">A swipe-to-match app that takes the pressure out of "where do you want to eat?" Each person chooses privately, and the game handles the final call. Shaped by a 111-person survey and now in unmoderated usability testing.</p>
+<ul class="pts"><li>A swipe-to-match app for &ldquo;where do you want to eat?&rdquo;</li><li>Each person chooses privately; the game handles the final call</li><li>Shaped by a 111-person survey</li><li>Now in unmoderated usability testing</li></ul>
 <div class="links"><a class="btn" href="https://trymeatball.lovable.app/" target="_blank" rel="noopener">Try it<span class="sr"> (opens in new tab)</span></a><a class="btn alt" href="/ucsc/meatball/">Case study</a></div>
 </div>
 <div class="card">
 <h3>August Smart Lock</h3>
 <p class="meta">Interaction Design · Kent State · solo</p>
-<p class="body">A redesign of the existing August app. I designed improvements for managing smart locks and guest access across rental units, then refined them with feedback from classmates' reviews.</p>
+<ul class="pts"><li>A redesign of the existing August app</li><li>Manages smart locks and guest access across rental units</li><li>Refined with feedback from classmates&rsquo; reviews</li></ul>
 <blockquote>"This is exactly what it looks like to use AI as a design partner while still driving the outcome through strong design judgment."<cite>Andy Vitale, instructor</cite></blockquote>
-<p class="body" style="flex:0">My iteration paper explains which peer feedback I acted on, and why I kept one suggestion out to protect a blind usability test.</p>
+<ul class="pts" style="flex:0"><li>Iteration paper: which peer feedback I acted on, and why I kept one suggestion out to protect a blind usability test</li></ul>
 <div class="links"><a class="btn" href="https://august-home.lovable.app" target="_blank" rel="noopener">Try it<span class="sr"> (opens in new tab)</span></a><a class="btn alt" href="/ucsc/august/">Case study</a><a class="btn alt" href="https://drive.google.com/file/d/1aMVkzsodpTJT4bKC-PYtsl40pV5djDmI/view" data-title="August: Paper Prototyping Iteration">Iteration paper<span class="sr"> (PDF, opens a viewer)</span></a><a class="btn alt" href="https://drive.google.com/file/d/1Yivmz8vbynJQIoB_rZJgnKehLeNIfNvM/view" data-title="August Prototype Deck">Prototype deck<span class="sr"> (PDF, opens a viewer)</span></a></div>
 </div>
 <div class="card">
 <div class="card-art tx"><img src="/assets/Ghost_Logo_Tomi_UX.svg" alt="" aria-hidden="true"><span><span class="logo-tomi">Tomi</span><span class="logo-ux">UX</span></span></div>
 <h3>tomiux.com</h3>
 <p class="meta">Portfolio site · solo</p>
-<p class="body">My main portfolio, designed by me and built with AI coding tools: audits and case studies in a retro pixel style, with a focus on accessibility and small screens.</p>
+<ul class="pts"><li>My main portfolio of audits and case studies</li><li>Designed by me, built with AI coding tools</li><li>Retro pixel style, with a focus on accessibility and small screens</li></ul>
 <div class="links"><a class="btn alt" href="/">See the main portfolio</a></div>
 </div>
 </div>
@@ -203,22 +205,34 @@
 <div class="wrap">
 <p class="eyebrow">04 // CREATIVE</p>
 <h2>Design work</h2>
-<p class="lede">Visual and interaction design from the projects above, from early wireframes to finished flows.</p>
-<div class="g2">
+<p class="lede">Two ways I design from research: creating something new, and iterating on something that already exists.</p>
 <div class="card">
-<h3>Meatball design</h3>
-<p class="body">Playful, low-pressure screens built for occasional use: no tooltips, so the design has to explain itself, and swipe gestures paired with tap buttons in thumb reach.</p>
+<h3>Meatball: designing from research</h3>
+<ul class="pts">
+<li><b>Survey first:</b> 111 people, and 56% negotiate meals a few times a week</li>
+<li><b>Private choices:</b> each person swipes alone, so no one has to say &ldquo;I don&rsquo;t care&rdquo;</li>
+<li><b>The game makes the final call:</b> a random &ldquo;decider&rdquo; or a spin of the top picks</li>
+<li><b>No tooltips:</b> the screens have to explain themselves</li>
+<li><b>Swipe or tap:</b> gestures paired with buttons in thumb reach</li>
+<li><b>Early result:</b> usability score of 83 (average is 68)</li>
+</ul>
+<div class="mb-shots">
+<img src="/meatball/img/app/home3.jpg" alt="Meatball home screen." loading="lazy">
+<img src="/meatball/img/app/card8.jpg" alt="Meatball swipe card for a restaurant." loading="lazy">
+<img src="/meatball/img/app/matches5.jpg" alt="Meatball matches screen showing the group's shared picks." loading="lazy">
+</div>
 <div class="links"><a class="btn alt" href="/ucsc/meatball/">See the design</a></div>
 </div>
-<div class="card">
-<h3>August Smart Lock design</h3>
-<p class="body">Swipe-and-hold controls, confirmation states, and a conversational guest-access flow designed for real-world situations.</p>
-<div class="links"><a class="btn alt" href="/ucsc/august/">See the design</a></div>
-</div>
-</div>
 <div class="card ba">
-<h3>August: before and after</h3>
-<p class="body" style="flex:0">The same task, giving a dog walker recurring access to one apartment.</p>
+<h3>August: iterating from research</h3>
+<ul class="pts" style="flex:0">
+<li><b>Started with the original app:</b> guest access spread across many separate screens</li>
+<li><b>Saved templates</b> fill three of five fields in one tap</li>
+<li><b>A progress bar</b> shows what&rsquo;s left before sending</li>
+<li><b>Swipe-and-hold controls</b> and clear confirmation states</li>
+<li><b>Refined with peer reviews,</b> keeping one suggestion out to protect a blind usability test</li>
+</ul>
+<p class="meta">BEFORE AND AFTER // giving a dog walker recurring access to one apartment</p>
 <div class="ba-grid">
 <div class="ba-col">
 <p class="meta">BEFORE // the original app</p>
