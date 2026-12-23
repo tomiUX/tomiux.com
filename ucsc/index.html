@@ -61,6 +61,16 @@
   footer{background:var(--purple);border-top:4px solid var(--dark);padding:24px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   footer span,footer a{font-weight:900;font-size:13px;color:#fff;letter-spacing:.06em;text-decoration:none}
 .ba{margin-top:1.5rem}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:8px 0 16px;align-items:start}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}}
+.ba-cap{margin:0 0 12px;font-weight:700;font-size:15px;line-height:1.5}
+.ba-shot{width:100%;height:auto;display:block;border:2px solid var(--dark);border-radius:8px;background:#fff}
+.ba-more{margin-top:12px}.ba-more summary{cursor:pointer;font-weight:800;color:var(--text-mid)}
+.ba-video{display:block;width:100%;max-width:300px;margin:0 auto;border:2px solid var(--dark);border-radius:28px;background:#fff}
+.ba-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 16px}
+@media(max-width:760px){.ba-keys{grid-template-columns:1fr}}
+.ba-keys figure{margin:0}.ba-keys img{width:100%;max-width:240px;height:auto;display:block;margin:0 auto;border:2px solid var(--dark);border-radius:22px}
+.ba-keys figcaption{margin-top:8px;font-weight:700;font-size:14px;text-align:center;line-height:1.4}
 .ba-strip{display:grid;gap:.75rem;margin:.75rem 0}
 .ba-strip img{width:100%;height:auto;display:block;border:2px solid currentColor;border-radius:8px;background:#fff}
 .ba-note{font-size:.85rem;opacity:.8;margin-bottom:1rem}
@@ -208,15 +218,32 @@
 </div>
 <div class="card ba">
 <h3>August: before and after</h3>
-<p class="meta">BEFORE // the original app's guest-access flow</p>
+<p class="body" style="flex:0">The same task, giving a dog walker recurring access to one apartment.</p>
+<div class="ba-grid">
+<div class="ba-col">
+<p class="meta">BEFORE // the original app</p>
+<p class="ba-cap">Settings are spread across separate screens and menus, with no sense of how much is left.</p>
+<a href="img/august-before-2.jpg" target="_blank" rel="noopener"><img class="ba-shot" src="img/august-before-2.jpg" alt="Original August app: setting a guest's access level and schedule across several separate screens." loading="lazy"></a>
+<details class="ba-more"><summary>See every screen in the original flow</summary>
 <div class="ba-strip">
 <a href="img/august-before-1.jpg" target="_blank" rel="noopener"><img src="img/august-before-1.jpg" alt="Original August app, step 1 of guest access: opening the guest list and choosing how to invite." loading="lazy"></a>
 <a href="img/august-before-2.jpg" target="_blank" rel="noopener"><img src="img/august-before-2.jpg" alt="Original August app, step 2: setting the guest's access level and schedule across several screens." loading="lazy"></a>
 <a href="img/august-before-3.jpg" target="_blank" rel="noopener"><img src="img/august-before-3.jpg" alt="Original August app, step 3: picking times and dates, then sending the invite." loading="lazy"></a>
 </div>
-<p class="ba-note">Screenshots from my own August account. Names, faces, phone number and house photos are blurred for privacy. Select an image to enlarge it.</p>
-<p class="meta">AFTER // my redesign, live</p>
-<p class="body" style="flex:0">The same task in one guided flow: choose who, then when, then which locks.</p>
+<p class="ba-note">Screenshots from my own August account. Names, faces, phone number and house photos are blurred for privacy.</p>
+</details>
+</div>
+<div class="ba-col">
+<p class="meta">AFTER // my redesign</p>
+<p class="ba-cap">One guided screen: pick a template, choose who, confirm the location, send.</p>
+<video class="ba-video" src="img/august-after.mp4" poster="img/august-after-poster.png" muted loop playsinline controls preload="metadata" aria-label="Walkthrough of the redesigned guest invite: choosing the Dog Walker template, picking a contact, selecting Apartment 1A, and sending the invite."></video>
+</div>
+</div>
+<div class="ba-keys">
+<figure><img src="img/august-after-templates.jpg" alt="Saved permission templates: Dog Walker, House Sitter, Family, Cleaning Service." loading="lazy"><figcaption>Saved templates fill three of five fields in one tap.</figcaption></figure>
+<figure><img src="img/august-after-ready.jpg" alt="All five fields complete with a progress bar at 100 percent and a Send Invite button." loading="lazy"><figcaption>A progress bar shows what's left before you can send.</figcaption></figure>
+<figure><img src="img/august-after-sent.jpg" alt="Guest list showing the new guest as Pending with a confirmation message." loading="lazy"><figcaption>The new guest appears right away as Pending.</figcaption></figure>
+</div>
 <div class="links"><a class="btn" href="https://august-home.lovable.app" target="_blank" rel="noopener">Try the redesign<span class="sr"> (opens in new tab)</span></a></div>
 </div>
 </div>
@@ -248,5 +275,6 @@
   d.addEventListener('close',function(){ f.src='about:blank'; if(last) last.focus(); });
 })();
 </script>
+<script>(function(){var v=document.querySelector('.ba-video');if(!v)return;var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(r)return;if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4}).observe(v)}})();</script>
 </body>
 </html>
